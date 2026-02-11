@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FieldProxy Interview Questions</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+/* SECTION CARD */
+.section{
+  max-width:900px;
+  margin:30px auto;
+  padding:30px;
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{
+  margin-bottom:10px;
+}
+
+p{
+  margin:10px 0;
+  line-height:1.6;
+}
+
+pre{
+  background:#f4f4f4;
+  padding:15px;
+  border-radius:8px;
+  overflow:auto;
+  font-size:14px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo1.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">FieldProxy Interview Questions</div>
+</nav>
+
+<div class="section">
+<h2>1. Internship kind of tasks</h2>
+<p><b>Answer:</b> Internship tasks usually include working on small modules, debugging issues, writing basic features, testing APIs, fixing UI bugs, and learning real-world development practices such as version control and teamwork.</p>
+</div>
+
+<div class="section">
+<h2>2. API Call task</h2>
+<p><b>Answer:</b> API calls are used to fetch or send data to a server. In JavaScript, API calls can be done using fetch or Axios.</p>
+
+<pre>
+fetch("https://api.example.com/data")
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => console.log(err));
+</pre>
+</div>
+
+<div class="section">
+<h2>3. map, filter, reduce difference</h2>
+<p><b>Answer:</b></p>
+<p>
+<b>map()</b> transforms each element of an array.<br>
+<b>filter()</b> returns elements that satisfy a condition.<br>
+<b>reduce()</b> reduces an array to a single value.
+</p>
+
+<pre>
+let arr = [1,2,3,4];
+
+arr.map(x => x*2);
+arr.filter(x => x>2);
+arr.reduce((a,b)=>a+b);
+</pre>
+</div>
+
+<div class="section">
+<h2>4. HOC? Example</h2>
+<p><b>Answer:</b> A Higher Order Component (HOC) is a function that takes a component and returns a new component with added functionality.</p>
+
+<pre>
+const withLoader = (Component) => {
+  return (props) => {
+    if(props.loading) return &lt;h2&gt;Loading...&lt;/h2&gt;;
+    return &lt;Component {...props} /&gt;;
+  };
+};
+</pre>
+</div>
+
+<div class="section">
+<h2>5. Pure Component</h2>
+<p><b>Answer:</b> A Pure Component in React re-renders only when props or state change. It improves performance by preventing unnecessary rendering.</p>
+</div>
+
+<div class="section">
+<h2>6. Internship kind of tasks</h2>
+<p><b>Answer:</b> Tasks may include frontend UI fixes, writing reusable components, testing features, and assisting senior developers in real projects.</p>
+</div>
+
+<div class="section">
+<h2>7. API Call task</h2>
+<p><b>Answer:</b> API calls are used to communicate with backend services and retrieve or store data.</p>
+
+<pre>
+axios.get("/users")
+  .then(res => console.log(res.data));
+</pre>
+</div>
+
+<div class="section">
+<h2>8. map, filter, reduce difference</h2>
+<p><b>Answer:</b> map modifies values, filter removes unwanted values, and reduce combines values into one result.</p>
+</div>
+
+<div class="section">
+<h2>9. HOC Example</h2>
+<p><b>Answer:</b> HOCs are commonly used for authentication, logging, permissions, and loading states.</p>
+</div>
+
+<div class="section">
+<h2>10. Pure Component</h2>
+<p><b>Answer:</b> Pure Components compare previous and current props using shallow comparison before re-rendering.</p>
+</div>
+
+<div class="section">
+<h2>11. Internship tasks</h2>
+<p><b>Answer:</b> Writing simple APIs, working on UI, debugging issues, and learning project structure.</p>
+</div>
+
+<div class="section">
+<h2>12. API Call</h2>
+<p><b>Answer:</b> Used to fetch real-time data like user profiles, product lists, dashboards, etc.</p>
+</div>
+
+<div class="section">
+<h2>13. map, filter, reduce</h2>
+<p><b>Answer:</b> These are functional programming methods that simplify array processing in JavaScript.</p>
+</div>
+
+<div class="section">
+<h2>14. HOC Example</h2>
+<p><b>Answer:</b> Example uses include role-based access control and layout wrappers.</p>
+</div>
+
+<div class="section">
+<h2>15. Pure Component</h2>
+<p><b>Answer:</b> Helps optimize React apps by avoiding unnecessary renders.</p>
+</div>
+
+<div class="section">
+<h2>16. Internship Tasks</h2>
+<p><b>Answer:</b> Testing, debugging, writing small components, and assisting team members.</p>
+</div>
+
+<div class="section">
+<h2>17. API Calls</h2>
+<p><b>Answer:</b> APIs connect frontend with backend services.</p>
+</div>
+
+<div class="section">
+<h2>18. map, filter, reduce</h2>
+<p><b>Answer:</b> Commonly used in data processing and UI rendering.</p>
+</div>
+
+<div class="section">
+<h2>19. HOC Example</h2>
+<p><b>Answer:</b> Used for reusable logic without modifying components.</p>
+</div>
+
+<div class="section">
+<h2>20. Pure Component</h2>
+<p><b>Answer:</b> Used to increase performance in large React applications.</p>
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

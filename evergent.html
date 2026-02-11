@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evergent Technologies Interview Questions</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000;
+}
+
+/* SECTION CARD */
+.section{
+  max-width:900px;
+  margin:30px auto;
+  padding:30px;
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{
+  margin-bottom:10px;
+}
+
+p{
+  margin:10px 0;
+  line-height:1.6;
+}
+
+pre{
+  background:#f4f4f4;
+  padding:15px;
+  border-radius:8px;
+  overflow:auto;
+  font-size:14px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo1.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">Evergent Technologies Interview Questions</div>
+</nav>
+
+<!-- Question 1 -->
+<div class="section">
+<h2>1. Introduction</h2>
+<p>Introduction to HTML, CSS, JavaScript, and React, and how these technologies work together to create modern web applications.</p>
+</div>
+
+<!-- Question 2 -->
+<div class="section">
+<h2>2. Apply different colors to each &lt;p&gt; tag</h2>
+<p>Using CSS:</p>
+<pre>
+p:nth-child(1){ color:red; }
+p:nth-child(2){ color:blue; }
+p:nth-child(3){ color:green; }
+</pre>
+
+<p>Using JavaScript:</p>
+<pre>
+document.querySelectorAll("p")[0].style.color="red";
+document.querySelectorAll("p")[1].style.color="blue";
+document.querySelectorAll("p")[2].style.color="green";
+</pre>
+</div>
+
+<!-- Question 3 -->
+<div class="section">
+<h2>3. Make "Hello World" larger using HTML only</h2>
+<pre>
+&lt;h1&gt;Hello World&lt;/h1&gt;
+</pre>
+</div>
+
+<!-- Question 4 -->
+<div class="section">
+<h2>4. Italic text and Navigation</h2>
+<p>Italic:</p>
+<pre>
+&lt;i&gt;Text&lt;/i&gt;
+&lt;em&gt;Text&lt;/em&gt;
+</pre>
+
+<p>Navigation:</p>
+<pre>
+&lt;a href="page.html"&gt;Go to Page&lt;/a&gt;
+</pre>
+</div>
+
+<!-- Question 5 -->
+<div class="section">
+<h2>5. Print HELLO and World on different lines</h2>
+<pre>
+HELLO&lt;br&gt;World
+</pre>
+</div>
+
+<!-- Question 6 -->
+<div class="section">
+<h2>6. Open link in new tab</h2>
+<pre>
+&lt;a href="page.html" target="_blank"&gt;Open&lt;/a&gt;
+
+window.open("page.html","_blank");
+</pre>
+</div>
+
+<!-- Question 7 -->
+<div class="section">
+<h2>7. Apply CSS styling using JavaScript</h2>
+<pre>
+document.querySelector("p").style.color="red";
+</pre>
+</div>
+
+<!-- Question 8 -->
+<div class="section">
+<h2>8. What is a component in React?</h2>
+<p>A component is a reusable UI building block that returns JSX and can manage state and props.</p>
+</div>
+
+<!-- Question 9 -->
+<div class="section">
+<h2>9. React Component Skeleton</h2>
+<pre>
+// Functional Component
+const MyComponent = () => {
+  return &lt;div&gt;Hello World&lt;/div&gt;;
+};
+
+// Class Component
+class MyComponent extends React.Component {
+  render(){
+    return &lt;div&gt;Hello World&lt;/div&gt;;
+  }
+}
+</pre>
+</div>
+
+<!-- Question 10 -->
+<div class="section">
+<h2>10. DOM vs Virtual DOM</h2>
+<p>DOM is the real document structure. Virtual DOM is a lightweight copy used by React to optimize updates.</p>
+</div>
+
+<!-- Question 11 -->
+<div class="section">
+<h2>11. Constructor and Server Side Rendering</h2>
+<p>Constructor is optional and used for initializing state.  
+Server-side rendering renders components on the server and sends HTML to the browser.</p>
+</div>
+
+<!-- Question 12 -->
+<div class="section">
+<h2>12. State and Props</h2>
+<p>State is mutable and managed inside a component.  
+Props are read-only and passed from parent components.</p>
+</div>
+
+<!-- Question 13 -->
+<div class="section">
+<h2>13. Updating state and props</h2>
+<p>Props cannot be modified directly. State should be updated using setState or state setters.</p>
+</div>
+
+<!-- Question 14 -->
+<div class="section">
+<h2>14. Self Rating</h2>
+<p>Be honest about your skill level and mention strengths and areas of improvement.</p>
+</div>
+
+<!-- Question 15 -->
+<div class="section">
+<h2>15. Questions to Ask Interviewer</h2>
+<p>Ask about company culture, team structure, role expectations, and growth opportunities.</p>
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Accenture Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.q-card{
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:25px;
+  position:relative;
+  transition:0.3s;
+}
+
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.q-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.q-title{
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.answer{
+  margin-top:6px;
+  line-height:1.6;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <h1 class="nav-title">Accenture Interview Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="q-card">
+<div class="q-title">1. What is SDLC?</div>
+<div class="answer">SDLC (Software Development Life Cycle) is a process for planning, creating, testing, and deploying an information system, including stages like requirement analysis, design, coding, testing, and maintenance.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">2. What are the types of SDLC models?</div>
+<div class="answer">Waterfall Model, Agile Model, Spiral Model, V-Model, and Iterative Model are major SDLC models, each with different approaches to software development.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">3. What is Agile methodology?</div>
+<div class="answer">Agile is an iterative approach to software development that emphasizes flexibility, customer feedback, and continuous delivery of small, functional pieces of software.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">4. What are Data Structures?</div>
+<div class="answer">Data Structures are ways of organizing and storing data for efficient access and modification. Examples include arrays, linked lists, stacks, queues, trees, and graphs.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">5. Difference between Array and Linked List.</div>
+<div class="answer">Array stores elements in contiguous memory locations and has fixed size. Linked List stores elements non-contiguously with pointers and can grow dynamically.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">6. What is the difference between C and C++?</div>
+<div class="answer">C is a procedural programming language, while C++ supports both procedural and object-oriented programming with features like classes, inheritance, and polymorphism.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">7. What is an Object in OOPS?</div>
+<div class="answer">An object is an instance of a class that contains data and methods to operate on that data. It is a fundamental building block in OOPS.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">8. Explain Polymorphism with an example.</div>
+<div class="answer">Polymorphism allows one interface to be used for a general class of actions. Example: Overloading add(int, int) and add(double, double).</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">9. What is Overloading and Overriding?</div>
+<div class="answer">Overloading is having multiple methods with the same name but different parameters. Overriding is redefining a parent class method in a child class.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">10. Difference between Procedural and Object-Oriented Programming.</div>
+<div class="answer">Procedural programming is based on procedures/functions. Object-Oriented programming organizes code into objects containing both data and behavior.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">11. What is DBMS?</div>
+<div class="answer">DBMS (Database Management System) is software that manages databases and provides a systematic way to create, retrieve, update, and manage data.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">12. What is Normalization in databases?</div>
+<div class="answer">Normalization organizes data to reduce redundancy and improve integrity. It involves splitting large tables into smaller ones and defining relationships.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">13. Difference between SQL and NoSQL databases.</div>
+<div class="answer">SQL databases are relational (structured data), while NoSQL databases are non-relational (unstructured or semi-structured data) like MongoDB, Cassandra.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">14. What are ACID properties in DBMS?</div>
+<div class="answer">ACID stands for Atomicity, Consistency, Isolation, and Durability — these ensure reliable transactions in databases.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">15. What is Cloud Computing?</div>
+<div class="answer">Cloud computing delivers computing services like servers, storage, databases, networking, software over the internet to offer flexible resources and economies of scale.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">16. What is Git?</div>
+<div class="answer">Git is a distributed version control system used to track changes in source code during software development, enabling collaboration among multiple developers.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">17. What is REST API?</div>
+<div class="answer">REST API allows systems to communicate using HTTP methods like GET, POST, PUT, DELETE, usually sending data in JSON format.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">18. Explain the concept of Multithreading.</div>
+<div class="answer">Multithreading is a feature that allows concurrent execution of two or more threads to maximize CPU utilization and efficiency.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">19. Explain Encapsulation.</div>
+<div class="answer">Encapsulation is binding the data and code that manipulates it together, and restricting direct access to some of an object's components to maintain integrity.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">20. What is Exception Handling?</div>
+<div class="answer">Exception handling is a method to handle runtime errors, ensuring the normal flow of the application using constructs like try, catch, throw, and finally.</div>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

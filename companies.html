@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Company Questions</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* NAVBAR (Coademic Style) */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* LOGO */
+.logo{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+/* TITLE CENTER */
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.container h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.company-card {
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 14px;
+  padding: 25px;
+  text-decoration: none;
+  color: #000000;
+  transition: all 0.3s ease;
+  position: relative;
+  text-align:center;
+}
+
+.company-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: #ff0000;
+  border-radius: 14px 14px 0 0;
+}
+
+.company-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.company-card p {
+  font-size: 14px;
+  color: #333333;
+}
+
+.company-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* BUTTON */
+.company-card button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border: 2px solid #ff0000;
+  background: #ffffff;
+  color: #ff0000;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.company-card button:hover {
+  background: #ff0000;
+  color: #ffffff;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <img src="images/company-logo1.png" class="logo" alt="Logo">
+  <h1 class="nav-title">Company Based Interview Questions</h1>
+</nav>
+
+<div class="container">
+
+  <div class="company-grid">
+<a href="accenture.html" class="company-card">
+  <h3>Accenture</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="adobe.html" class="company-card">
+  <h3>Adobe</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="airbnb.html" class="company-card">
+  <h3>AirBnb</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="amazon.html" class="company-card">
+  <h3>Amazon</h3>
+  <p>19 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="apple.html" class="company-card">
+  <h3>Apple</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="capgemini.html" class="company-card">
+  <h3>Capgemini</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="citridot.html" class="company-card">
+  <h3>Citridot Pvt Ltd</h3>
+  <p>18 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="coforge.html" class="company-card">
+  <h3>Coforge</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="cognizant.html" class="company-card">
+  <h3>Cognizant</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="coresonant.html" class="company-card">
+  <h3>Coresonant</h3>
+  <p>5 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="dxc.html" class="company-card">
+  <h3>DXC Technology</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="evergent.html" class="company-card">
+  <h3>Evergent Technologies</h3>
+  <p>15 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="fieldproxy.html" class="company-card">
+  <h3>FieldProxy</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="genpact.html" class="company-card">
+  <h3>Genpact</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="google.html" class="company-card">
+  <h3>Google</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="greenwaveit.html" class="company-card">
+  <h3>GreenwaveIT</h3>
+  <p>28 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="hexaware.html" class="company-card">
+  <h3>Hexaware Technologies</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="ibm.html" class="company-card">
+  <h3>IBM</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="infosys.html" class="company-card">
+  <h3>Infosys</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="intuite.html" class="company-card">
+  <h3>Intuite</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="launchit.html" class="company-card">
+  <h3>Launch IT Consulting</h3>
+  <p>40 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="lionorbit.html" class="company-card">
+  <h3>Lion Orbit Tech</h3>
+  <p>12 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="mitr.html" class="company-card">
+  <h3>MITR Pvt Ltd</h3>
+  <p>18 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="meta.html" class="company-card">
+  <h3>Meta</h3>
+  <p>19 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="microsoft.html" class="company-card">
+  <h3>Microsoft</h3>
+  <p>19 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="mirabel.html" class="company-card">
+  <h3>Mirabel Technologies</h3>
+  <p>16 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="mphasis.html" class="company-card">
+  <h3>Mphasis</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="navbrind.html" class="company-card">
+  <h3>Navbrind IT Solutions</h3>
+  <p>16 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="neetable.html" class="company-card">
+  <h3>Neetable</h3>
+  <p>2 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="oracle.html" class="company-card">
+  <h3>Oracle</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="persistent.html" class="company-card">
+  <h3>Persistent Systems</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="qualcomm.html" class="company-card">
+  <h3>Qualcomm</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="sap.html" class="company-card">
+  <h3>SAP</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="sketchbrahma.html" class="company-card">
+  <h3>Sketch Brahma</h3>
+  <p>10 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="salesforce.html" class="company-card">
+  <h3>Salesforce</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="servicenow.html" class="company-card">
+  <h3>ServiceNow</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="spotify.html" class="company-card">
+  <h3>Spotify</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="tcs.html" class="company-card">
+  <h3>TCS</h3>
+  <p>10 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="techmahindra.html" class="company-card">
+  <h3>Tech Mahindra</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="technovert.html" class="company-card">
+  <h3>Technovert</h3>
+  <p>14 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="tesla.html" class="company-card">
+  <h3>Tesla</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="ustglobal.html" class="company-card">
+  <h3>UST Global</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="virtusa.html" class="company-card">
+  <h3>Virtusa</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="vithamas.html" class="company-card">
+  <h3>Vithamas</h3>
+  <p>45 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="vollmond.html" class="company-card">
+  <h3>Vollmond</h3>
+  <p>12 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="wipro.html" class="company-card">
+  <h3>Wipro</h3>
+  <p>10 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="yswnth.html" class="company-card">
+  <h3>YSWNTH</h3>
+  <p>15 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="yanthra.html" class="company-card">
+  <h3>Yanthra</h3>
+  <p>38 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="zensar.html" class="company-card">
+  <h3>Zensar Technologies</h3>
+  <p>20 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="codevyasa.html" class="company-card">
+  <h3>CodeVyasa</h3>
+  <p>4 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="ivgroups.html" class="company-card">
+  <h3>IV Groups Limited</h3>
+  <p>5 Questions</p>
+  <button>View Questions</button>
+</a>
+
+<a href="tekhtree.html" class="company-card">
+  <h3>Tekh Tree</h3>
+  <p>8 Questions</p>
+  <button>View Questions</button>
+</a>
+ <a href="questions1.html" class="company-card">
+  <h3>Universal Interview Questions</h3>
+  <p>100 Questions</p>
+  <button>View Questions</button>
+</a>
+ <a href="interview-bank.html" class="company-card">
+  <h3>Interview Bank</h3>
+  <p>500 All In One Questions Bank</p>
+  <button>View Questions</button>
+</a>
+  </div>
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

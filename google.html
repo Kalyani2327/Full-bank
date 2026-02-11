@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Interview Questions</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+/* SECTION CARD */
+.section{
+  max-width:900px;
+  margin:30px auto;
+  padding:30px;
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{
+  margin-bottom:10px;
+}
+
+p{
+  margin:10px 0;
+  line-height:1.6;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo1.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">Google Interview Questions</div>
+</nav>
+
+<div class="section">
+<h2>1. What is your favorite programming language, and what do you dislike about it?</h2>
+<p><b>Answer:</b> My favorite programming language is JavaScript because it is versatile for both front-end and back-end development. However, it can be confusing at times due to dynamic typing, which can cause unexpected runtime errors. Strict typing systems like in TypeScript help solve this issue.</p>
+</div>
+
+<div class="section">
+<h2>2. Describe how Dijkstra’s algorithm works.</h2>
+<p><b>Answer:</b> Dijkstra’s algorithm finds the shortest path from a source node to all other nodes in a graph. It uses a priority queue to always explore the nearest unvisited node first. The algorithm updates the shortest known distance to each neighbor and repeats until all nodes are visited.</p>
+</div>
+
+<div class="section">
+<h2>3. Explain how hash tables function.</h2>
+<p><b>Answer:</b> A hash table stores key-value pairs and uses a hash function to map keys to indices in an array. It provides near O(1) time complexity for insert, delete, and search operations. To handle collisions, techniques like chaining or open addressing are used.</p>
+</div>
+
+<div class="section">
+<h2>4. What is the purpose of the hashCode() method in Java?</h2>
+<p><b>Answer:</b> The hashCode() method provides a unique integer value corresponding to an object’s memory location. It’s mainly used in hash-based collections like HashMap and HashSet. Good hashCode implementations reduce collisions and improve data retrieval performance.</p>
+</div>
+
+<div class="section">
+<h2>5. How does the Traceroute network diagnostic tool work?</h2>
+<p><b>Answer:</b> Traceroute works by sending packets with gradually increasing TTL (Time-To-Live) values. Each router along the path returns a "time exceeded" error, revealing its IP address. This way, traceroute maps the journey from the source to the destination server.</p>
+</div>
+
+<div class="section">
+<h2>6. Explain Linux virtual memory.</h2>
+<p><b>Answer:</b> Linux virtual memory allows the system to use disk storage to simulate extra RAM when physical RAM is full. The kernel uses paging and swapping techniques to move data between RAM and disk. This ensures applications continue running even with limited physical memory.</p>
+</div>
+
+<div class="section">
+<h2>7. How would you implement a thread-safe LRU cache?</h2>
+<p><b>Answer:</b> A thread-safe LRU (Least Recently Used) cache can be implemented using a combination of HashMap and Doubly Linked List with synchronization. HashMap provides O(1) lookup, and the list maintains usage order. Locks or concurrent data structures ensure thread safety.</p>
+</div>
+
+<div class="section">
+<h2>8. How would you generate a random sequence of numbers for a lottery?</h2>
+<p><b>Answer:</b> You can use a random number generator like Math.random() or secure random libraries. Shuffle an array of numbers and pick the required amount without duplicates. For better security, cryptographic random generators should be used for sensitive applications.</p>
+</div>
+
+<div class="section">
+<h2>9. How would you build a product like YouTube?</h2>
+<p><b>Answer:</b> Building YouTube involves video uploading, storage, streaming, user management, and recommendations. We would use distributed storage for videos, a CDN for fast streaming, and scalable databases. Machine learning models would help generate personalized recommendations.</p>
+</div>
+
+<div class="section">
+<h2>10. How would you create an algorithm to verify whether a number is prime?</h2>
+<p><b>Answer:</b> To check if a number is prime, divide it by all integers from 2 to √n. If divisible by any, it’s not prime. Optimizations like skipping even numbers after 2 can make the algorithm faster. For very large numbers, probabilistic tests like Miller-Rabin are used.</p>
+</div>
+
+<div class="section">
+<h2>11. How would you reverse just the vowels in a string?</h2>
+<p><b>Answer:</b> First, identify all the vowels' positions and store them. Then, use two pointers to swap vowels from start and end moving towards the center. Non-vowel characters are skipped. This method ensures in-place modification without affecting consonants.</p>
+</div>
+
+<div class="section">
+<h2>12. How would you find the longest substring containing only two unique characters?</h2>
+<p><b>Answer:</b> Use a sliding window approach by expanding the window when there are at most two unique characters. When a third character is encountered, shrink the window from the left. Track the maximum window length during the process.</p>
+</div>
+
+<div class="section">
+<h2>13. What is the kernel call to get the inode information of a file?</h2>
+<p><b>Answer:</b> The system call stat() retrieves the inode information of a file in Linux. It provides file metadata like size, permissions, and timestamps. lstat() can also be used to get inode information without following symbolic links.</p>
+</div>
+
+<div class="section">
+<h2>14. How would you approach designing a search engine for events?</h2>
+<p><b>Answer:</b> First, build a crawler to collect event data, then design an inverted index to map keywords to events. Use ranking algorithms to sort results by relevance and popularity. Optimize for scalability and add filters like date, location, and category.</p>
+</div>
+
+<div class="section">
+<h2>15. Find the derivative of y = x^x.</h2>
+<p><b>Answer:</b> Taking natural logarithm both sides: ln(y) = x * ln(x). Differentiating both sides gives (1/y) * dy/dx = ln(x) + 1. Hence, dy/dx = y(ln(x) + 1) = x^x (ln(x) + 1).</p>
+</div>
+
+<div class="section">
+<h2>16. How would you find the distance between two nodes in a binary tree?</h2>
+<p><b>Answer:</b> First, find the Lowest Common Ancestor (LCA) of the two nodes. Then, find the distance from the LCA to each node separately. The sum of these two distances gives the total distance between the nodes.</p>
+</div>
+
+<div class="section">
+<h2>17. How would you implement a queue?</h2>
+<p><b>Answer:</b> A queue can be implemented using an array or a linked list. The main operations are enqueue (insert at rear) and dequeue (remove from front). Using two stacks is also a popular method to simulate a queue with constant amortized time operations.</p>
+</div>
+
+<div class="section">
+<h2>18. Given a string, reverse it without using any additional storage.</h2>
+<p><b>Answer:</b> Use two pointers: one at the start and another at the end of the string. Swap characters at these pointers and move them towards the center. Continue swapping until the pointers meet or cross each other.</p>
+</div>
+
+<div class="section">
+<h2>19. What is recursion, and how can it be used to solve problems?</h2>
+<p><b>Answer:</b> Recursion is a technique where a function calls itself to solve smaller instances of a problem. It is useful in problems like tree traversal, factorial calculation, and divide-and-conquer algorithms. However, recursion must have a base condition to prevent infinite loops.</p>
+</div>
+
+<div class="section">
+<h2>20. How do you optimize an algorithm?</h2>
+<p><b>Answer:</b> Algorithm optimization involves improving time and/or space complexity. Techniques include using better data structures, memoization, avoiding unnecessary computations, and applying efficient algorithms. Profiling tools can help identify bottlenecks in the code.</p>
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

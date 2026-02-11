@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aptitude Training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body{
+  background:#ffffff;
+  color:#000000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* LOGO */
+.logo{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+/* TITLE CENTER */
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+/* DECORATOR LINE */
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* SUBTITLE */
+.subtitle{
+  text-align:center;
+  margin-top:10px;
+  font-size:16px;
+  color:#444;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* GRID */
+.topics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+/* CARD STYLE */
+.topic-card{
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  padding:25px;
+  position:relative;
+  transition:all 0.3s ease;
+}
+
+.topic-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.topic-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.topic-card h3{
+  margin-bottom:10px;
+}
+
+.topic-card ul{
+  padding-left:18px;
+  margin-bottom:15px;
+}
+
+.topic-card li{
+  margin-bottom:6px;
+  font-size:15px;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:8px 16px;
+  border:2px solid #ff0000;
+  background:#ffffff;
+  color:#ff0000;
+  font-weight:600;
+  border-radius:8px;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.btn:hover{
+  background:#ff0000;
+  color:#ffffff;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  margin-top:40px;
+  background:#141e19;
+  color:#ccc;
+  font-size:14px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  transition:0.2s;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+  transform:translateY(-2px);
+}
+
+/* FULL PAGE RESPONSIVE WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* RESPONSIVE NAVBAR */
+@media(max-width:600px){
+  .logo{
+    height:45px;
+    left:10px;
+  }
+
+  .nav-title{
+    font-size:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo" class="logo">
+  <h1 class="nav-title">Interview Kit</h1>
+</nav>
+
+<p class="subtitle">Build logic, speed, and confidence for placements & exams</p>
+
+<div class="container">
+  <div class="topics">
+
+    <div class="topic-card">
+      <h3>Quantitative Aptitude</h3>
+      <ul>
+        <li>Percentages</li>
+        <li>Profit & Loss</li>
+        <li>Time & Work</li>
+        <li>Time, Speed & Distance</li>
+      </ul>
+      <a href="quant.html" class="btn">Start Learning</a>
+    </div>
+
+    <div class="topic-card">
+      <h3>Logical Reasoning</h3>
+      <ul>
+        <li>Number Series</li>
+        <li>Blood Relations</li>
+        <li>Direction Sense</li>
+        <li>Puzzles</li>
+      </ul>
+      <a href="logical.html" class="btn">Practice Now</a>
+    </div>
+
+    <div class="topic-card">
+      <h3>Verbal Ability</h3>
+      <ul>
+        <li>Reading Comprehension</li>
+        <li>Synonyms & Antonyms</li>
+        <li>Sentence Correction</li>
+        <li>Error Spotting</li>
+      </ul>
+      <a href="verbal.html" class="btn">Improve English</a>
+    </div>
+
+    <div class="topic-card">
+      <h3>Placement Focus</h3>
+      <ul>
+        <li>Company-wise Questions</li>
+        <li>Shortcut Techniques</li>
+        <li>Mock Tests</li>
+        <li>Time Management</li>
+      </ul>
+      <a href="placement.html" class="btn">View Tests</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Coademic | Skill • Practice • Succeed
+</footer>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

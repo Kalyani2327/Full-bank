@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Coforge Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+/* Same CSS as previous page */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", Arial, sans-serif;}
+body{background:#fff;color:#000;}
+
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;   /* increased padding */
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;     /* ensures space for logo */
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;         /* slightly smaller */
+  top:50%;
+  transform:translateY(-50%);  /* perfect vertical center */
+}
+.nav-title{font-size:24px;font-weight:700;}
+
+.container{max-width:900px;margin:40px auto;padding:0 20px;}
+
+.q-card{background:#fff;border:2px solid #000;border-radius:14px;padding:20px;margin-bottom:25px;position:relative;}
+.q-card::before{content:"";position:absolute;top:0;left:0;height:6px;width:100%;background:#ff0000;border-radius:14px 14px 0 0;}
+.q-title{font-weight:700;margin-bottom:10px;}
+.answer{line-height:1.6;}
+
+.back-btn{position:fixed;bottom:20px;left:20px;background:#2ecc71;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;}
+
+body::before{
+content:"";position:fixed;top:0;left:0;width:100%;height:100%;
+background:url("images/company-logo.png") no-repeat center;
+background-size:50%;opacity:0.07;z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<img src="images/company-logo1.png">
+<h1 class="nav-title">Coforge Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="q-card"><div class="q-title">1. Difference between abstract class and interface?</div><div class="answer">Abstract class can have concrete methods; interface defines behavior.</div></div>
+
+<div class="q-card"><div class="q-title">2. Volatile keyword</div><div class="answer">Ensures visibility across threads.</div></div>
+
+<div class="q-card"><div class="q-title">3. Method overloading vs overriding</div><div class="answer">Overloading same name different params. Overriding redefining parent method.</div></div>
+
+<div class="q-card"><div class="q-title">4. StringBuilder vs StringBuffer</div><div class="answer">StringBuilder faster, StringBuffer synchronized.</div></div>
+
+<div class="q-card"><div class="q-title">5. ArrayList vs LinkedList</div><div class="answer">ArrayList faster access, LinkedList faster insert/delete.</div></div>
+
+<!-- Continue same pattern for remaining questions -->
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

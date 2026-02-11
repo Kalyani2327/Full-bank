@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genpact Interview Questions</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+/* SECTION CARD */
+.section{
+  max-width:900px;
+  margin:30px auto;
+  padding:30px;
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{
+  margin-bottom:10px;
+}
+
+p{
+  margin:10px 0;
+  line-height:1.6;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo1.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">Genpact Interview Questions</div>
+</nav>
+
+<div class="section">
+<h2>1. What is Object-Oriented Programming?</h2>
+<p><b>Answer:</b> Object-Oriented Programming (OOP) is a programming paradigm that organizes software design around objects rather than functions and logic. Objects contain both data (attributes) and methods (functions). OOP promotes code reusability, modularity, scalability, and easier maintenance. The main principles of OOP include Encapsulation, Inheritance, Polymorphism, and Abstraction.</p>
+</div>
+
+<div class="section">
+<h2>2. What is Inheritance in OOP?</h2>
+<p><b>Answer:</b> Inheritance is a mechanism in which one class (child or subclass) acquires the properties and behaviors of another class (parent or superclass). It allows code reuse and establishes a hierarchical relationship between classes. For example, a Vehicle class can be inherited by Car or Bike classes.</p>
+</div>
+
+<div class="section">
+<h2>3. What is Polymorphism?</h2>
+<p><b>Answer:</b> Polymorphism means “many forms.” It allows the same method or function name to behave differently depending on the context. It is mainly achieved through method overloading (compile-time polymorphism) and method overriding (runtime polymorphism). This improves flexibility and readability of code.</p>
+</div>
+
+<div class="section">
+<h2>4. What is Abstraction?</h2>
+<p><b>Answer:</b> Abstraction is the process of hiding internal implementation details and showing only the essential features of an object. It helps reduce programming complexity and effort. In Java, abstraction is achieved using abstract classes and interfaces.</p>
+</div>
+
+<div class="section">
+<h2>5. What is Encapsulation?</h2>
+<p><b>Answer:</b> Encapsulation is the process of wrapping data and methods into a single unit, typically a class. It restricts direct access to some components of an object by using access modifiers like private, protected, and public. This improves security and data integrity.</p>
+</div>
+
+<div class="section">
+<h2>6. Difference between Overloading and Overriding?</h2>
+<p><b>Answer:</b> Method Overloading occurs when multiple methods have the same name but different parameters within the same class. Method Overriding occurs when a subclass provides a specific implementation of a method already defined in its superclass. Overloading is resolved at compile time, whereas overriding is resolved at runtime.</p>
+</div>
+
+<div class="section">
+<h2>7. What is an Interface in Java?</h2>
+<p><b>Answer:</b> An interface in Java is a blueprint of a class that contains abstract methods. A class that implements an interface must provide implementations for all its methods. Interfaces support multiple inheritance and help achieve abstraction and loose coupling.</p>
+</div>
+
+<div class="section">
+<h2>8. What is a Constructor?</h2>
+<p><b>Answer:</b> A constructor is a special method used to initialize objects. It has the same name as the class and is automatically called when an object is created. Constructors do not have a return type and can be default or parameterized.</p>
+</div>
+
+<div class="section">
+<h2>9. Types of Collections in Java?</h2>
+<p><b>Answer:</b> The Java Collections Framework includes several interfaces such as List, Set, Queue, and Map. A List allows duplicate elements, a Set does not allow duplicates, a Queue follows FIFO order, and a Map stores key-value pairs.</p>
+</div>
+
+<div class="section">
+<h2>10. Difference between Array and ArrayList?</h2>
+<p><b>Answer:</b> Arrays have a fixed size and can store elements of the same type, while ArrayList is dynamic and can grow or shrink in size. ArrayList provides built-in methods for insertion, deletion, and searching, making it more flexible than arrays.</p>
+</div>
+
+<div class="section">
+<h2>11. What is a Linked List?</h2>
+<p><b>Answer:</b> A Linked List is a linear data structure where elements are stored in nodes. Each node contains data and a reference to the next node. It allows efficient insertion and deletion compared to arrays.</p>
+</div>
+
+<div class="section">
+<h2>12. What is SQL?</h2>
+<p><b>Answer:</b> SQL (Structured Query Language) is a language used to communicate with relational databases. It is used to create tables, insert records, update data, delete data, and query information using SELECT statements.</p>
+</div>
+
+<div class="section">
+<h2>13. Types of SQL Joins?</h2>
+<p><b>Answer:</b> SQL joins combine rows from two or more tables based on related columns. Common types include INNER JOIN (returns matching rows), LEFT JOIN (returns all rows from the left table), RIGHT JOIN (returns all rows from the right table), and FULL JOIN (returns all rows when there is a match in either table).</p>
+</div>
+
+<div class="section">
+<h2>14. What is DBMS?</h2>
+<p><b>Answer:</b> A Database Management System (DBMS) is software used to store, manage, and retrieve data efficiently. It ensures data integrity, security, concurrency control, and backup management. Examples include MySQL, Oracle, and SQL Server.</p>
+</div>
+
+<div class="section">
+<h2>15. What is Normalization?</h2>
+<p><b>Answer:</b> Normalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves dividing large tables into smaller tables and defining relationships between them using keys.</p>
+</div>
+
+<div class="section">
+<h2>16. What is an API?</h2>
+<p><b>Answer:</b> An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate with each other. APIs are commonly used in web applications to exchange data between frontend and backend systems.</p>
+</div>
+
+<div class="section">
+<h2>17. What is Agile Methodology?</h2>
+<p><b>Answer:</b> Agile is a software development methodology that emphasizes iterative development, customer collaboration, and flexibility. Work is divided into small cycles called sprints, and feedback is continuously incorporated.</p>
+</div>
+
+<div class="section">
+<h2>18. What is Git?</h2>
+<p><b>Answer:</b> Git is a distributed version control system used to track changes in source code. It allows multiple developers to collaborate, manage versions, and revert to previous commits when needed.</p>
+</div>
+
+<div class="section">
+<h2>19. What is Cloud Computing?</h2>
+<p><b>Answer:</b> Cloud computing is the delivery of computing services such as servers, storage, databases, networking, and software over the internet. It provides scalability, cost savings, and remote accessibility.</p>
+</div>
+
+<div class="section">
+<h2>20. What is SDLC?</h2>
+<p><b>Answer:</b> SDLC (Software Development Life Cycle) is a structured process used to develop software systematically. The phases include requirement analysis, planning, design, development, testing, deployment, and maintenance.</p>
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

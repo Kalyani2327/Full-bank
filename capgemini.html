@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Capgemini Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.q-card{
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:25px;
+  position:relative;
+  transition:0.3s;
+}
+
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.q-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.q-title{
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.answer-title{
+  font-weight:600;
+  margin-top:10px;
+  color:#ff0000;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <h1 class="nav-title">Capgemini Interview Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="q-card">
+<div class="q-title">1. What is the difference between an Abstract class and an Interface in Java?</div>
+<div class="answer-title">Reference answer</div>
+<p>An abstract class can have both abstract and concrete methods, while an interface can only have abstract methods. Abstract classes support single inheritance, whereas interfaces allow multiple inheritance.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">2. What is a Singleton class?</div>
+<div class="answer-title">Reference answer</div>
+<p>A Singleton class ensures that only one instance of the class is created. It provides a global point of access to that instance.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">3. What are the differences between "==" and "equals()" in Java?</div>
+<div class="answer-title">Reference answer</div>
+<p>"==" compares references, while "equals()" compares object content.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">4. Explain the concept of method overloading in Java.</div>
+<div class="answer-title">Reference answer</div>
+<p>Method overloading occurs when methods share the same name but differ in parameters.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">5. What is a Stack and how does it work?</div>
+<div class="answer-title">Reference answer</div>
+<p>A stack follows the Last In, First Out (LIFO) principle with push and pop operations.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">6. What is a Queue and how does it work?</div>
+<div class="answer-title">Reference answer</div>
+<p>A queue follows the First In, First Out (FIFO) principle.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">7. What is the difference between a HashMap and a TreeMap?</div>
+<div class="answer-title">Reference answer</div>
+<p>HashMap is unordered and faster, while TreeMap stores sorted keys.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">8. What are the different types of loops in Java?</div>
+<div class="answer-title">Reference answer</div>
+<p>for, while, and do-while loops.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">9. Difference between final, finally, finalize.</div>
+<div class="answer-title">Reference answer</div>
+<p>final defines constants, finally executes after try-catch, finalize is used before garbage collection.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">10. What is the role of the garbage collector in Java?</div>
+<div class="answer-title">Reference answer</div>
+<p>Automatically frees unused memory.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">11. Difference between throw and throws.</div>
+<div class="answer-title">Reference answer</div>
+<p>throw explicitly throws an exception; throws declares exceptions.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">12. What is a linked list?</div>
+<div class="answer-title">Reference answer</div>
+<p>A linear data structure where nodes contain data and a reference to the next node.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">13. What is a Binary Search Tree?</div>
+<div class="answer-title">Reference answer</div>
+<p>A tree where left child is smaller and right child is larger than the parent.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">14. What is an SQL Join?</div>
+<div class="answer-title">Reference answer</div>
+<p>Combines rows from two tables using related columns.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">15. Difference between INNER JOIN and OUTER JOIN.</div>
+<div class="answer-title">Reference answer</div>
+<p>INNER returns matches only; OUTER returns all rows with nulls where unmatched.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">16. Purpose of the super keyword in Java.</div>
+<div class="answer-title">Reference answer</div>
+<p>Refers to superclass methods, fields, or constructors.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">17. What is Polymorphism?</div>
+<div class="answer-title">Reference answer</div>
+<p>Ability of an object to take multiple forms.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">18. Difference between StringBuilder and StringBuffer.</div>
+<div class="answer-title">Reference answer</div>
+<p>StringBuilder is faster but not thread-safe; StringBuffer is synchronized.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">19. What is Dependency Injection?</div>
+<div class="answer-title">Reference answer</div>
+<p>Dependencies are provided externally rather than created internally.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">20. What are Lambda Expressions?</div>
+<div class="answer-title">Reference answer</div>
+<p>Concise way to represent anonymous functions used with functional interfaces.</p>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

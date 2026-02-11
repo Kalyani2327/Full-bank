@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ATS & Resume Tips</title>
+<meta charset="UTF-8">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body{
+  background:#ffffff;
+  color:#000000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* LOGO LEFT */
+.logo{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+/* TITLE CENTER */
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+  text-align:center;
+}
+
+/* DECORATOR LINE */
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* PAGE TITLE */
+.page-title{
+  text-align:center;
+  margin:25px 0;
+  font-size:26px;
+  font-weight:600;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* GRID */
+.tips-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+/* CARD BUTTON STYLE */
+.tip-btn{
+  display:block;
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  font-weight:600;
+  text-decoration:none;
+  color:#000000;
+  position:relative;
+  transition:all 0.3s ease;
+}
+
+.tip-btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.tip-btn:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  transition:0.2s;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+  transform:translateY(-2px);
+}
+
+/* FULL PAGE RESPONSIVE WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <img src="images/company-logo1.png" class="logo" alt="Logo">
+  <h1 class="nav-title">ATS & Resume Tips</h1>
+</nav>
+
+<div class="container">
+
+  <div class="tips-grid">
+    <a href="resume-format.html" class="tip-btn">ATS Friendly Resume Format</a>
+    <a href="keywords.html" class="tip-btn">Keywords Optimization</a>
+    <a href="mistakes.html" class="tip-btn">Resume Mistakes to Avoid</a>
+    <a href="linkedin.html" class="tip-btn">LinkedIn Profile Tips</a>
+    <!-- <a href="coverletter.html" class="tip-btn">Cover Letter Basics</a> -->
+  </div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

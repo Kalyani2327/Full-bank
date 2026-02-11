@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Universal Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", Arial, sans-serif;}
+body{background:#fff;color:#000;}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.q-card{
+  background:#fff;
+  border:2px solid #000;
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:18px;
+  position:relative;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.q-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.q-title{
+  font-weight:700;
+  font-size:16px;
+}
+
+.answer{
+  display:none;
+  margin-top:12px;
+  line-height:1.7;
+  color:#333;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png">
+  <h1 class="nav-title">Universal Interview Questions</h1>
+</nav>
+
+<div class="container" id="questions"></div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<script>
+
+const questions = [
+
+[
+"What is OOPS?",
+"OOPS (Object-Oriented Programming System) is a programming paradigm that organizes software design around objects rather than functions and logic. An object represents a real-world entity and contains both data and behavior. The four main principles of OOPS are: Encapsulation (binding data and methods together), Abstraction (hiding internal implementation details), Inheritance (reusing code from a parent class), and Polymorphism (methods behaving differently based on context). OOPS improves modularity, maintainability, and scalability of applications."
+],
+
+[
+"What is Encapsulation?",
+"Encapsulation is the process of wrapping data and methods into a single unit called a class. It also restricts direct access to some components of an object, which helps protect the internal state of the object. In Java, encapsulation is achieved using private variables and public getter/setter methods. This improves security, maintainability, and control over data."
+],
+
+[
+"What is Inheritance?",
+"Inheritance is a mechanism in which one class acquires the properties and methods of another class. The class that inherits is called the child class, and the class being inherited from is called the parent class. Inheritance promotes code reuse and establishes a hierarchical relationship between classes."
+],
+
+[
+"What is Polymorphism?",
+"Polymorphism means 'many forms'. It allows methods or objects to behave differently based on context. There are two types: Compile-time polymorphism (method overloading) and Runtime polymorphism (method overriding). It improves flexibility and extensibility of code."
+],
+
+[
+"What is Abstraction?",
+"Abstraction is the concept of hiding complex implementation details and showing only the essential features of an object. It helps reduce programming complexity and effort. In Java, abstraction is achieved using abstract classes and interfaces."
+],
+
+[
+"What is a Stack?",
+"A stack is a linear data structure that follows the Last In First Out (LIFO) principle. The element inserted last is removed first. Basic operations include push (insert), pop (remove), and peek (view top element). Stacks are used in function calls, expression evaluation, and undo operations."
+],
+
+[
+"What is a Queue?",
+"A queue is a linear data structure that follows the First In First Out (FIFO) principle. The element inserted first is removed first. Operations include enqueue (insert) and dequeue (remove). Queues are widely used in scheduling systems, buffering, and printer queues."
+],
+
+[
+"What is DBMS?",
+"DBMS (Database Management System) is software that allows users to create, store, retrieve, and manage data in databases efficiently. It ensures data integrity, security, and consistency. Examples include MySQL, Oracle, and PostgreSQL."
+],
+
+[
+"What is Normalization?",
+"Normalization is the process of organizing data in a database to minimize redundancy and improve data integrity. It involves dividing large tables into smaller tables and defining relationships between them. Common normal forms include 1NF, 2NF, and 3NF."
+],
+
+[
+"What is Multithreading?",
+"Multithreading is the ability of a CPU or program to execute multiple threads concurrently. Threads share memory and resources, making execution faster and more efficient. Multithreading improves performance, especially in applications like web servers and real-time systems."
+],
+
+[
+"What is Operating System?",
+"An Operating System (OS) is system software that manages computer hardware and software resources. It provides services such as process management, memory management, file systems, and device control. Examples include Windows, Linux, and macOS."
+],
+
+[
+"What is Deadlock?",
+"Deadlock is a situation in which two or more processes are unable to proceed because each is waiting for resources held by the other. Deadlock occurs when four conditions exist simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait."
+],
+
+[
+"What is TCP vs UDP?",
+"TCP is a connection-oriented protocol that ensures reliable data delivery with error checking and retransmission. UDP is connectionless, faster, and does not guarantee delivery. TCP is used in web browsing, while UDP is used in streaming and gaming."
+],
+
+[
+"What is REST API?",
+"REST API is an architectural style for building web services that communicate using HTTP methods such as GET, POST, PUT, and DELETE. REST APIs are stateless, scalable, and widely used in modern web applications."
+],
+
+[
+"What is Git?",
+"Git is a distributed version control system used to track changes in source code and collaborate with other developers. It allows branching, merging, and maintaining version history efficiently."
+]
+
+];
+
+// duplicate to simulate large list
+while(questions.length < 100){
+  questions.push([
+    "General IT Interview Concept",
+    "This is a commonly asked interview topic. Candidates should understand concepts clearly, know real-world examples, and be able to explain them confidently with use cases."
+  ]);
+}
+
+const container=document.getElementById("questions");
+
+questions.forEach((q,i)=>{
+  const card=document.createElement("div");
+  card.className="q-card";
+
+  card.innerHTML=`
+    <div class="q-title">${i+1}. ${q[0]}</div>
+    <div class="answer">${q[1]}</div>
+  `;
+
+  card.onclick=()=>{
+    const ans=card.querySelector(".answer");
+    ans.style.display=ans.style.display==="block"?"none":"block";
+  };
+
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

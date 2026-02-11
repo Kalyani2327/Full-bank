@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Adobe Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.question{
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+  position:relative;
+}
+
+.question::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.question h3{
+  color:#ff0000;
+  margin-bottom:10px;
+}
+
+.answer{
+  margin-top:10px;
+  line-height:1.6;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <h1 class="nav-title">Adobe Interview Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="question">
+<h3>1. What is a memory leak, and how can it be prevented in C++?</h3>
+<div class="answer">
+A memory leak occurs when dynamically allocated memory is not deallocated, leading to wasted resources. In C++, it can be prevented by ensuring that every new has a corresponding delete, using smart pointers like std::unique_ptr or std::shared_ptr, and employing tools like Valgrind to detect leaks.
+</div>
+</div>
+
+<div class="question">
+<h3>2. Explain the difference between a deep copy and a shallow copy.</h3>
+<div class="answer">
+A shallow copy duplicates as little as possible, copying only the immediate values, which may include pointers to shared resources. A deep copy duplicates everything, including the objects pointed to, ensuring that the copy is entirely independent of the original.
+</div>
+</div>
+
+<div class="question">
+<h3>3. How would you design a URL shortening service like bit.ly?</h3>
+<div class="answer">
+Design involves generating unique short keys for URLs, storing mappings in a database, handling collisions, and ensuring scalability. Implementing features like analytics, custom aliases, and expiration times adds complexity. Caching and load balancing are essential for performance.
+</div>
+</div>
+
+<div class="question">
+<h3>4. What are the differences between processes and threads?</h3>
+<div class="answer">
+Processes are independent execution units with separate memory spaces, while threads are lighter-weight, sharing the same memory within a process. Threads allow for more efficient communication but require careful synchronization to avoid issues like race conditions.
+</div>
+</div>
+
+<div class="question">
+<h3>5. Describe how a hash table works.</h3>
+<div class="answer">
+A hash table uses a hash function to map keys to indices in an array, allowing for fast data retrieval. Collisions are handled using methods like chaining or open addressing. Proper hash function design is crucial for performance.
+</div>
+</div>
+
+<div class="question">
+<h3>6. What is the difference between TCP and UDP?</h3>
+<div class="answer">
+TCP is a connection-oriented protocol ensuring reliable data transmission with error checking and flow control. UDP is connectionless, faster, and suitable for applications where speed is critical, and occasional data loss is acceptable, like streaming.
+</div>
+</div>
+
+<div class="question">
+<h3>7. Explain the concept of polymorphism in object-oriented programming.</h3>
+<div class="answer">
+Polymorphism allows objects to be treated as instances of their parent class rather than their actual class. It enables methods to behave differently based on the object's actual class, facilitating flexibility and extensibility in code design.
+</div>
+</div>
+
+<div class="question">
+<h3>8. How does garbage collection work in Java?</h3>
+<div class="answer">
+Java's garbage collector automatically identifies and frees memory occupied by objects no longer in use. It uses algorithms like mark-and-sweep and generational collection to manage memory efficiently, reducing the likelihood of memory leaks.
+</div>
+</div>
+
+<div class="question">
+<h3>9. What is the difference between overloading and overriding in Java?</h3>
+<div class="answer">
+Overloading allows multiple methods with the same name but different parameters within the same class. Overriding involves redefining a method from a superclass in a subclass to provide specific behavior, enabling runtime polymorphism.
+</div>
+</div>
+
+<div class="question">
+<h3>10. How would you find the middle element of a linked list?</h3>
+<div class="answer">
+Use two pointers: a slow pointer that moves one node at a time and a fast pointer that moves two nodes at a time. When the fast pointer reaches the end, the slow pointer will be at the middle node.
+</div>
+</div>
+
+<div class="question">
+<h3>11. Explain the producer-consumer problem and how to solve it.</h3>
+<div class="answer">
+The producer-consumer problem involves coordinating producers and consumers sharing a common buffer. Solutions include using synchronization mechanisms like semaphores, mutexes, or condition variables to prevent race conditions and ensure proper sequencing.
+</div>
+</div>
+
+<div class="question">
+<h3>12. What is the difference between a stack and a queue?</h3>
+<div class="answer">
+A stack is a Last-In-First-Out (LIFO) data structure where the last element added is the first to be removed. A queue is a First-In-First-Out (FIFO) structure where the first element added is the first to be removed.
+</div>
+</div>
+
+<div class="question">
+<h3>13. How would you detect a cycle in a directed graph?</h3>
+<div class="answer">
+Use depth-first search (DFS) to traverse the graph, keeping track of visited nodes and the recursion stack. If a node is encountered that's already in the recursion stack, a cycle exists.
+</div>
+</div>
+
+<div class="question">
+<h3>14. What is normalization in databases, and why is it important?</h3>
+<div class="answer">
+Normalization is the process of organizing data to reduce redundancy and improve integrity. It involves dividing tables and defining relationships to ensure that each piece of data is stored only once, facilitating efficient updates and queries.
+</div>
+</div>
+
+<div class="question">
+<h3>15. Explain the concept of deadlock and how to prevent it.</h3>
+<div class="answer">
+Deadlock occurs when a set of processes are blocked, each waiting for resources held by others. Prevention strategies include resource ordering, avoiding circular wait, and using algorithms like the Banker's algorithm to allocate resources safely.
+</div>
+</div>
+
+<div class="question">
+<h3>16. What are RESTful APIs, and how do they work?</h3>
+<div class="answer">
+RESTful APIs adhere to REST principles, using standard HTTP methods (GET, POST, PUT, DELETE) for communication. They are stateless, meaning each request contains all necessary information, facilitating scalability and simplicity in web services.
+</div>
+</div>
+
+<div class="question">
+<h3>17. How does a virtual function table (vtable) work in C++?</h3>
+<div class="answer">
+A vtable is a mechanism used to support dynamic dispatch of virtual functions. Each class with virtual functions has a vtable containing pointers to the virtual functions. Objects have a pointer to their class's vtable, enabling runtime method resolution.
+</div>
+</div>
+
+<div class="question">
+<h3>18. What is the difference between synchronous and asynchronous calls?</h3>
+<div class="answer">
+Synchronous calls wait for the operation to complete before proceeding, leading to blocking behavior. Asynchronous calls allow the program to continue executing other tasks while waiting for the operation to complete, improving responsiveness.
+</div>
+</div>
+
+<div class="question">
+<h3>19. How would you implement a singleton pattern in Java?</h3>
+<div class="answer">
+A singleton ensures only one instance of a class exists. In Java, this can be implemented by making the constructor private, providing a static method that returns the instance, and ensuring thread safety through synchronization or using enums.
+</div>
+</div>
+
+<div class="question">
+<h3>20. Explain the difference between compile-time and runtime errors.</h3>
+<div class="answer">
+Compile-time errors are detected by the compiler before the program runs, such as syntax errors. Runtime errors occur during program execution, like division by zero or null pointer exceptions, and require proper handling to prevent crashes.
+</div>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cognizant Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", Arial, sans-serif;}
+body{background:#fff;color:#000;}
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;   /* increased padding */
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;     /* ensures space for logo */
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;         /* slightly smaller */
+  top:50%;
+  transform:translateY(-50%);  /* perfect vertical center */
+}
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.q-card{
+  background:#fff;
+  border:2px solid #000;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:25px;
+  position:relative;
+  transition:0.25s;
+}
+
+.q-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 22px rgba(0,0,0,0.15);
+}
+
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.q-title{
+  font-weight:700;
+  margin-bottom:10px;
+  font-size:16px;
+}
+
+.answer{
+  line-height:1.6;
+  white-space:pre-wrap;
+  font-size:15px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.back-btn:hover{background:#27ae60;}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="logo">
+  <h1 class="nav-title">Cognizant Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="q-card"><div class="q-title">1. What is OOPS?</div>
+<div class="answer">OOPS (Object-Oriented Programming System) is a programming paradigm based on objects containing data and methods. It includes concepts like inheritance, polymorphism, encapsulation, and abstraction.</div></div>
+
+<div class="q-card"><div class="q-title">2. Explain Inheritance in OOPS.</div>
+<div class="answer">Inheritance allows a new class (child) to acquire the properties and behaviors of an existing class (parent), promoting code reusability.</div></div>
+
+<div class="q-card"><div class="q-title">3. What is Polymorphism?</div>
+<div class="answer">Polymorphism means having many forms. It allows methods to behave differently based on the object or parameters, supporting overloading and overriding.</div></div>
+
+<div class="q-card"><div class="q-title">4. What is Encapsulation?</div>
+<div class="answer">Encapsulation binds data and methods into a single unit (class) and hides internal details to protect the object's integrity.</div></div>
+
+<div class="q-card"><div class="q-title">5. What is Abstraction?</div>
+<div class="answer">Abstraction hides complex implementation details and shows only the essential features of an object to the user.</div></div>
+
+<div class="q-card"><div class="q-title">6. What is a constructor in Java?</div>
+<div class="answer">A constructor is a special method used to initialize objects. It is called automatically when an object is created and does not have a return type.</div></div>
+
+<div class="q-card"><div class="q-title">7. Difference between Abstract Class and Interface?</div>
+<div class="answer">Abstract class can have both abstract and concrete methods, while Interface can have only abstract methods (Java 7) and static or default methods (Java 8+).</div></div>
+
+<div class="q-card"><div class="q-title">8. What are Collections in Java?</div>
+<div class="answer">Collections are a framework to store, retrieve, and manipulate a group of objects efficiently. Examples include List, Set, and Map.</div></div>
+
+<div class="q-card"><div class="q-title">9. Difference between Array and ArrayList in Java.</div>
+<div class="answer">Arrays are fixed in size and can hold primitives or objects, while ArrayList is dynamic and part of the Collection framework.</div></div>
+
+<div class="q-card"><div class="q-title">10. What is Exception Handling?</div>
+<div class="answer">Exception handling manages runtime errors using blocks like try, catch, finally, and throw to maintain application flow.</div></div>
+
+<div class="q-card"><div class="q-title">11. What is DBMS?</div>
+<div class="answer">DBMS (Database Management System) is software that stores, retrieves, and manages data efficiently, ensuring data security and integrity.</div></div>
+
+<div class="q-card"><div class="q-title">12. What is Normalization?</div>
+<div class="answer">Normalization is a database design technique that reduces redundancy and dependency by organizing fields and tables logically.</div></div>
+
+<div class="q-card"><div class="q-title">13. Difference between Primary Key and Unique Key.</div>
+<div class="answer">Both enforce uniqueness, but Primary Key cannot have NULL values, whereas Unique Key allows one NULL value.</div></div>
+
+<div class="q-card"><div class="q-title">14. What are Joins in SQL?</div>
+<div class="answer">Joins combine records from two or more tables based on a related column. Common types are INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL JOIN.</div></div>
+
+<div class="q-card"><div class="q-title">15. What is Cloud Computing?</div>
+<div class="answer">Cloud computing delivers computing services (like servers, storage, databases) over the internet, allowing faster innovation and scalability.</div></div>
+
+<div class="q-card"><div class="q-title">16. What is Git?</div>
+<div class="answer">Git is a version control system used for tracking changes in files and coordinating work on projects among multiple developers.</div></div>
+
+<div class="q-card"><div class="q-title">17. What is Agile?</div>
+<div class="answer">Agile is a flexible development methodology that delivers work in small, usable segments called sprints, with constant customer collaboration.</div></div>
+
+<div class="q-card"><div class="q-title">18. What is REST API?</div>
+<div class="answer">REST API is a way for systems to communicate over HTTP protocols using standard methods like GET, POST, PUT, DELETE.</div></div>
+
+<div class="q-card"><div class="q-title">19. Explain Multithreading.</div>
+<div class="answer">Multithreading is executing multiple threads simultaneously to maximize CPU usage and performance in applications.</div></div>
+
+<div class="q-card"><div class="q-title">20. What is SDLC?</div>
+<div class="answer">SDLC (Software Development Life Cycle) defines stages like requirement analysis, design, coding, testing, and maintenance to deliver a quality software product.</div></div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

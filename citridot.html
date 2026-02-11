@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Citridot Pvt Ltd Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#000;
+}
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;   /* increased padding */
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;     /* ensures space for logo */
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;         /* slightly smaller */
+  top:50%;
+  transform:translateY(-50%);  /* perfect vertical center */
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.q-card{
+  background:#fff;
+  border:2px solid #000;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:25px;
+  position:relative;
+  transition:0.25s;
+}
+
+.q-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 22px rgba(0,0,0,0.15);
+}
+
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.q-title{
+  font-weight:700;
+  margin-bottom:10px;
+  font-size:16px;
+}
+
+.answer{
+  line-height:1.6;
+  white-space:pre-wrap;
+  font-size:15px;
+}
+
+/* CODE STYLE */
+.answer code{
+  background:#f4f4f4;
+  padding:6px 8px;
+  display:block;
+  margin-top:6px;
+  border-radius:6px;
+  font-family:monospace;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="logo">
+  <h1 class="nav-title">Citridot Pvt Ltd Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="q-card">
+<div class="q-title">1. Tell me about yourself</div>
+<div class="answer">I'm a front-end developer with hands-on experience in React, JavaScript, HTML, and CSS. I’ve built scalable applications using modern tools like Redux and Firebase, and I enjoy solving real-world problems through code.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">2. Difference between var, let, const</div>
+<div class="answer">var is function-scoped and can be redeclared. let and const are block-scoped. let can be updated but not redeclared, whereas const cannot be updated or redeclared.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">3. Print the array by using for-loop</div>
+<div class="answer">
+<code>
+const arr = [1,2,3];
+for(let i=0;i&lt;arr.length;i++){
+ console.log(arr[i]);
+}
+</code>
+</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">4. About methods push, pop, slice, splice</div>
+<div class="answer">push() adds element. pop() removes last. slice() copies portion. splice() modifies original array.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">5. Responsive web design</div>
+<div class="answer">Responsive design makes sites work across devices using flexible layouts and media queries.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">6. Life cycle methods</div>
+<div class="answer">Class: componentDidMount etc. Function: useEffect handles lifecycle.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">7. About hooks</div>
+<div class="answer">Hooks allow state and lifecycle in functional components.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">8. Types of hooks</div>
+<div class="answer">useState, useEffect, useReducer, useMemo, useCallback, useRef.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">9. Hooks example</div>
+<div class="answer"><code>const [count,setCount]=useState(0);</code></div>
+</div>
+
+<div class="q-card">
+<div class="q-title">10. Why not class components?</div>
+<div class="answer">Functional components are shorter, cleaner, reusable.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">11. Current React version</div>
+<div class="answer">React 18.x</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">12. DOM</div>
+<div class="answer">DOM is a tree structure representing HTML.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">13. Virtual DOM</div>
+<div class="answer">Virtual DOM updates only changed parts.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">14. Convert object to array</div>
+<div class="answer">Object.entries(), Object.values(), Object.keys()</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">15. this keyword</div>
+<div class="answer">this refers to current executing object.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">16. Notice period</div>
+<div class="answer">Typically 15 to 30 days.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">17. Relocation</div>
+<div class="answer">Yes, open to relocate.</div>
+</div>
+
+<div class="q-card">
+<div class="q-title">18. Lifetime achievement</div>
+<div class="answer">Building a full-stack LMS used by students.</div>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

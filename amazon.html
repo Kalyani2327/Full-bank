@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Amazon Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000000;
+}
+
+/* NAVBAR (Logo + Title Style) */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.q-card{
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:25px;
+  position:relative;
+  transition:0.3s;
+}
+
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.q-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.q-title{
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.answer-title{
+  font-weight:600;
+  margin-top:10px;
+  color:#ff0000;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <h1 class="nav-title">Amazon Interview Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="q-card">
+<div class="q-title">1. Check if a binary tree is a BST.</div>
+<div class="answer-title">Reference answer</div>
+<p>Perform an in-order traversal of the tree and ensure that the sequence is strictly increasing. Alternatively, recursively check that each node's value falls within valid min and max bounds, updating these bounds as you traverse the tree.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">2. Reverse a linked list.</div>
+<div class="answer-title">Reference answer</div>
+<p>Initialize three pointers: previous (null), current (head), and next (null). Iterate through the list, reversing the direction of the next pointer for each node. Continue until all nodes have been reversed, then return the new head.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">3. Detect a cycle in a linked list.</div>
+<div class="answer-title">Reference answer</div>
+<p>Utilize Floyd’s Tortoise and Hare algorithm by initializing two pointers at the head. Move one pointer one step and the other two steps at a time. If they meet, a cycle exists; if the faster pointer reaches the end, the list is acyclic.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">4. Clone a linked list with next and random pointers.</div>
+<div class="answer-title">Reference answer</div>
+<p>First, insert cloned nodes between original nodes. Then, set the random pointers of the cloned nodes by referencing the original node's random's next. Finally, separate the cloned list from the original to restore the original structure.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">5. Find the missing number in an array from 1 to n.</div>
+<div class="answer-title">Reference answer</div>
+<p>Calculate the expected sum of numbers from 1 to n using the formula n(n+1)/2. Subtract the actual sum of the array from this expected sum to find the missing number.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">6. Implement a queue using two stacks.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use two stacks, stack1 for enqueue operations and stack2 for dequeue operations. For dequeue, if stack2 is empty, transfer all elements from stack1 to stack2, reversing the order.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">7. Design a parking lot system.</div>
+<div class="answer-title">Reference answer</div>
+<p>Create classes for ParkingLot, Levels, Rows, and Spots. Each spot can track its availability and vehicle type. Implement methods to park and unpark vehicles.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">8. Find the least common ancestor (LCA) in a binary tree.</div>
+<div class="answer-title">Reference answer</div>
+<p>Recursively traverse the tree. If either node matches the current root, return root. If both left and right recursive calls return non-null, root is the LCA.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">9. Determine if a string has all unique characters.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use a boolean array or a set to track characters seen. Iterate through the string, checking duplicates.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">10. Implement a stack that supports getMin() in O(1) time.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use two stacks: one for values and another to track minimums.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">11. Check if two strings are anagrams.</div>
+<div class="answer-title">Reference answer</div>
+<p>Sort both strings and compare, or count character frequencies.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">12. Find the longest substring without repeating characters.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use sliding window with a set and two pointers.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">13. Merge two sorted linked lists.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use a dummy node and merge while comparing nodes.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">14. Implement a LRU cache.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use a doubly linked list and hash map.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">15. Find the intersection point of two linked lists.</div>
+<div class="answer-title">Reference answer</div>
+<p>Align lengths and traverse together.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">16. Implement a trie.</div>
+<div class="answer-title">Reference answer</div>
+<p>Create TrieNode with children map and end flag.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">17. Serialize and deserialize a binary tree.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use preorder traversal with null markers.</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">18. Check if a number is a power of two.</div>
+<div class="answer-title">Reference answer</div>
+<p>(n > 0) and (n & (n - 1)) == 0</p>
+</div>
+
+<div class="q-card">
+<div class="q-title">19. Implement binary search.</div>
+<div class="answer-title">Reference answer</div>
+<p>Use low, high, mid pointers until found or range ends.</p>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

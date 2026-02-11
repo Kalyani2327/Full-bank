@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Advanced Interview Preparation</title>
+<meta charset="UTF-8">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", Arial, sans-serif;}
+body{background:#fff;color:#000;}
+
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;   /* increased padding */
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:80px;     /* ensures space for logo */
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:50px;         /* slightly smaller */
+  top:50%;
+  transform:translateY(-50%);  /* perfect vertical center */
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+.container{
+  max-width:1000px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+input,select,button{
+  padding:10px;
+  border-radius:8px;
+  border:2px solid #ddd;
+  cursor:pointer;
+}
+
+.progress{
+  height:18px;
+  background:#eee;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.progress-fill{
+  height:100%;
+  background:#2ecc71;
+  width:0%;
+}
+
+.q-card{
+  background:#fff;
+  border:2px solid #000;
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:18px;
+  position:relative;
+}
+
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.q-title{
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.answer{
+  display:none;
+  line-height:1.7;
+  margin-top:10px;
+}
+
+.meta{
+  font-size:13px;
+  margin-bottom:8px;
+  color:#666;
+}
+
+.bookmark{
+  position:absolute;
+  right:15px;
+  top:15px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" class="logo" alt="Logo">
+  <h1 class="nav-title">Interview Preparation System</h1>
+</nav>
+
+<div class="container">
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search questions...">
+
+  <select id="category">
+    <option value="All">All</option>
+    <option value="DSA">DSA</option>
+    <option value="SQL">SQL</option>
+    <option value="PYTHON">PYTHON</option>
+    <option value="JAVA">JAVA</option>
+    <option value="JAVASCRIPT">JAVASCRIPT</option>
+    <option value="OS">OS</option>
+    <option value="HR">HR</option>
+  </select>
+</div>
+
+<div class="progress">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div id="questions"></div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<script>
+
+/* SAMPLE QUESTIONS (2 only) */
+const questionsData = {
+DSA : [
+{cat:"DSA",level:"Easy",q:"What is an Array?",a:"An array is a linear data structure that stores elements in contiguous memory locations."},
+
+{cat:"DSA",level:"Easy",q:"What is an Array?",a:"An array is a linear data structure that stores elements in contiguous memory locations and allows constant time access using indices."},
+
+{cat:"DSA",level:"Easy",q:"What is a Linked List?",a:"A linked list is a linear data structure where elements are stored in nodes, each pointing to the next node using pointers."},
+
+{cat:"DSA",level:"Easy",q:"Difference between Array and Linked List?",a:"Arrays store elements in contiguous memory and allow fast indexing, while linked lists allow dynamic memory allocation and efficient insertion/deletion."},
+
+{cat:"DSA",level:"Easy",q:"What is a Stack?",a:"A stack is a linear data structure that follows the Last In First Out (LIFO) principle."},
+
+{cat:"DSA",level:"Easy",q:"What is a Queue?",a:"A queue is a linear data structure that follows the First In First Out (FIFO) principle."},
+
+{cat:"DSA",level:"Easy",q:"What is Time Complexity?",a:"Time complexity measures how the runtime of an algorithm grows with input size."},
+
+{cat:"DSA",level:"Easy",q:"What is Space Complexity?",a:"Space complexity measures how much memory an algorithm uses during execution."},
+
+{cat:"DSA",level:"Easy",q:"What is Big-O notation?",a:"Big-O notation describes the worst-case time complexity of an algorithm."},
+
+{cat:"DSA",level:"Easy",q:"What is Linear Search?",a:"Linear search checks each element sequentially until the target element is found or the list ends."},
+
+{cat:"DSA",level:"Easy",q:"What is Binary Search?",a:"Binary search finds an element in a sorted array by repeatedly dividing the search interval in half."},
+
+{cat:"DSA",level:"Medium",q:"What is Recursion?",a:"Recursion is a programming technique where a function calls itself to solve smaller subproblems."},
+
+{cat:"DSA",level:"Medium",q:"What is a Binary Tree?",a:"A binary tree is a hierarchical data structure where each node has at most two children."},
+
+{cat:"DSA",level:"Medium",q:"What is a Binary Search Tree?",a:"A BST is a binary tree where left subtree values are smaller and right subtree values are larger than the root."},
+
+{cat:"DSA",level:"Medium",q:"What is Tree Traversal?",a:"Tree traversal means visiting all nodes in a tree in a specific order such as inorder, preorder, or postorder."},
+
+{cat:"DSA",level:"Medium",q:"What is BFS?",a:"Breadth First Search explores nodes level by level using a queue."},
+
+{cat:"DSA",level:"Medium",q:"What is DFS?",a:"Depth First Search explores nodes deeply using recursion or a stack."},
+
+{cat:"DSA",level:"Medium",q:"What is a Graph?",a:"A graph is a data structure consisting of vertices connected by edges."},
+
+{cat:"DSA",level:"Medium",q:"What is a Hash Table?",a:"A hash table stores key-value pairs and uses a hash function to compute an index into an array."},
+
+{cat:"DSA",level:"Medium",q:"What is Collision in Hashing?",a:"Collision occurs when two keys produce the same hash value."},
+
+{cat:"DSA",level:"Medium",q:"What is Dynamic Programming?",a:"Dynamic programming solves problems by storing intermediate results to avoid recomputation."},
+
+{cat:"DSA",level:"Medium",q:"What is Greedy Algorithm?",a:"A greedy algorithm makes the locally optimal choice at each step to find a global optimum."},
+
+{cat:"DSA",level:"Medium",q:"What is Backtracking?",a:"Backtracking tries all possible solutions and backtracks when a path fails."},
+
+{cat:"DSA",level:"Medium",q:"What is Merge Sort?",a:"Merge sort divides the array into halves, sorts them recursively, and merges the results."},
+
+{cat:"DSA",level:"Medium",q:"What is Quick Sort?",a:"Quick sort selects a pivot and partitions the array around the pivot recursively."},
+
+{cat:"DSA",level:"Medium",q:"What is Heap?",a:"A heap is a complete binary tree used to implement priority queues."},
+
+{cat:"DSA",level:"Medium",q:"What is Sliding Window Technique?",a:"Sliding window is used to reduce nested loops by maintaining a window of elements."},
+
+{cat:"DSA",level:"Medium",q:"What is Two Pointer Technique?",a:"Two pointers are used to traverse arrays efficiently for pair or window problems."},
+
+{cat:"DSA",level:"Medium",q:"What is Kadane’s Algorithm?",a:"Kadane’s algorithm finds the maximum subarray sum in linear time."},
+
+{cat:"DSA",level:"Hard",q:"What is Dijkstra’s Algorithm?",a:"Dijkstra’s algorithm finds the shortest path from a source node to all other nodes in a weighted graph."},
+
+{cat:"DSA",level:"Hard",q:"What is Kruskal’s Algorithm?",a:"Kruskal’s algorithm finds the Minimum Spanning Tree using a greedy approach."},
+
+{cat:"DSA",level:"Hard",q:"What is Prim’s Algorithm?",a:"Prim’s algorithm builds a Minimum Spanning Tree starting from a node and expanding it greedily."},
+
+{cat:"DSA",level:"Easy",q:"What is a Deque?",a:"A deque (double ended queue) allows insertion and deletion from both front and rear."},
+
+{cat:"DSA",level:"Easy",q:"What is a Circular Queue?",a:"A circular queue connects the last position back to the first to efficiently utilize memory."},
+
+{cat:"DSA",level:"Easy",q:"What is a Priority Queue?",a:"A priority queue removes elements based on priority rather than insertion order."},
+
+{cat:"DSA",level:"Easy",q:"What is a Sparse Matrix?",a:"A sparse matrix is a matrix in which most of the elements are zero and can be stored efficiently."},
+
+{cat:"DSA",level:"Easy",q:"What is a Jagged Array?",a:"A jagged array is an array of arrays where inner arrays can have different lengths."},
+
+{cat:"DSA",level:"Medium",q:"What is a Balanced Binary Tree?",a:"A balanced binary tree is one where the height difference between left and right subtree is minimal."},
+
+{cat:"DSA",level:"Medium",q:"What is AVL Tree?",a:"AVL tree is a self-balancing binary search tree where height difference is at most one."},
+
+{cat:"DSA",level:"Medium",q:"What is Red Black Tree?",a:"A red-black tree is a self-balancing BST where nodes follow coloring rules to maintain balance."},
+
+{cat:"DSA",level:"Medium",q:"What is a Trie?",a:"Trie is a tree used for storing strings efficiently, especially useful in prefix searching."},
+
+{cat:"DSA",level:"Medium",q:"What is Topological Sorting?",a:"Topological sorting orders vertices in a Directed Acyclic Graph such that for every edge u→v, u appears before v."},
+
+{cat:"DSA",level:"Medium",q:"What is Union Find?",a:"Union Find or Disjoint Set is used to track connected components in graphs."},
+
+{cat:"DSA",level:"Medium",q:"What is Cycle Detection in Graph?",a:"Cycle detection checks whether a graph contains a cycle using DFS or Union Find."},
+
+{cat:"DSA",level:"Medium",q:"What is Floyd Warshall Algorithm?",a:"Floyd Warshall finds shortest paths between all pairs of vertices in a weighted graph."},
+
+{cat:"DSA",level:"Medium",q:"What is Bellman Ford Algorithm?",a:"Bellman Ford computes shortest paths even with negative weight edges."},
+
+{cat:"DSA",level:"Medium",q:"What is a Segment Tree?",a:"Segment tree is used for efficient range queries and updates."},
+
+{cat:"DSA",level:"Medium",q:"What is a Fenwick Tree?",a:"Fenwick tree or Binary Indexed Tree is used for prefix sum queries efficiently."},
+
+{cat:"DSA",level:"Medium",q:"What is Bit Manipulation?",a:"Bit manipulation performs operations directly on binary representations of numbers."},
+
+{cat:"DSA",level:"Medium",q:"What is the XOR property?",a:"XOR of a number with itself is zero and XOR with zero returns the number."},
+
+{cat:"DSA",level:"Medium",q:"What is Subarray?",a:"A subarray is a contiguous part of an array."},
+
+{cat:"DSA",level:"Medium",q:"What is Subsequence?",a:"A subsequence is a sequence derived without changing order but not necessarily contiguous."},
+
+{cat:"DSA",level:"Medium",q:"What is Longest Common Subsequence?",a:"LCS finds the longest sequence common to two sequences maintaining order."},
+
+{cat:"DSA",level:"Medium",q:"What is Longest Increasing Subsequence?",a:"LIS finds the longest increasing order subsequence in an array."},
+
+{cat:"DSA",level:"Medium",q:"What is Matrix Chain Multiplication?",a:"It finds the most efficient way to multiply matrices using dynamic programming."},
+
+{cat:"DSA",level:"Medium",q:"What is Knapsack Problem?",a:"Knapsack selects items to maximize value without exceeding weight capacity."},
+
+{cat:"DSA",level:"Medium",q:"What is Coin Change Problem?",a:"Coin change finds the minimum coins needed to make a target sum."},
+
+{cat:"DSA",level:"Medium",q:"What is Edit Distance?",a:"Edit distance calculates minimum operations to convert one string into another."},
+
+{cat:"DSA",level:"Medium",q:"What is KMP Algorithm?",a:"Knuth Morris Pratt algorithm searches patterns efficiently in strings."},
+
+{cat:"DSA",level:"Medium",q:"What is Rabin Karp Algorithm?",a:"Rabin Karp uses hashing to search patterns in strings."},
+
+{cat:"DSA",level:"Medium",q:"What is Z Algorithm?",a:"Z algorithm finds pattern occurrences by computing a Z-array."},
+
+{cat:"DSA",level:"Medium",q:"What is Suffix Array?",a:"Suffix array is a sorted array of suffixes of a string."},
+
+{cat:"DSA",level:"Medium",q:"What is Suffix Tree?",a:"Suffix tree is a compressed trie of all suffixes of a string."},
+
+{cat:"DSA",level:"Medium",q:"What is Greedy Strategy?",a:"Greedy strategy chooses locally optimal solution at each step."},
+
+{cat:"DSA",level:"Medium",q:"What is Divide and Conquer?",a:"Divide and conquer breaks problem into smaller parts and solves recursively."},
+
+{cat:"DSA",level:"Medium",q:"What is Branch and Bound?",a:"Branch and Bound prunes branches that cannot produce better solutions."},
+
+{cat:"DSA",level:"Medium",q:"What is Backtracking example?",a:"N-Queens problem is solved using backtracking."},
+
+{cat:"DSA",level:"Medium",q:"What is Permutation?",a:"Permutation is an arrangement of elements in order."},
+
+{cat:"DSA",level:"Medium",q:"What is Combination?",a:"Combination is selection of elements irrespective of order."},
+
+{cat:"DSA",level:"Medium",q:"What is Sliding Window Maximum?",a:"Find maximum in each window efficiently using deque."},
+
+{cat:"DSA",level:"Medium",q:"What is Heap Sort?",a:"Heap sort builds a heap and repeatedly extracts maximum element."},
+
+{cat:"DSA",level:"Medium",q:"What is Counting Sort?",a:"Counting sort sorts integers by counting occurrences."},
+
+{cat:"DSA",level:"Medium",q:"What is Radix Sort?",a:"Radix sort sorts numbers digit by digit."},
+
+{cat:"DSA",level:"Medium",q:"What is Bucket Sort?",a:"Bucket sort distributes elements into buckets and sorts individually."},
+
+{cat:"DSA",level:"Hard",q:"What is Traveling Salesman Problem?",a:"TSP finds shortest possible route visiting all cities once and returning to origin."},
+
+{cat:"DSA",level:"Hard",q:"What is Hamiltonian Path?",a:"A path visiting each vertex exactly once."},
+
+{cat:"DSA",level:"Hard",q:"What is Euler Path?",a:"A path that visits every edge exactly once."},
+
+{cat:"DSA",level:"Hard",q:"What is Strongly Connected Component?",a:"A strongly connected component is a subgraph where every vertex is reachable from every other."},
+
+{cat:"DSA",level:"Hard",q:"What is Kosaraju Algorithm?",a:"Kosaraju finds strongly connected components using DFS."},
+
+{cat:"DSA",level:"Hard",q:"What is Tarjan Algorithm?",a:"Tarjan finds SCC using DFS and low-link values."},
+
+{cat:"DSA",level:"Hard",q:"What is Bipartite Graph?",a:"A graph whose vertices can be divided into two sets such that no edges exist within a set."},
+
+{cat:"DSA",level:"Hard",q:"What is Graph Coloring?",a:"Graph coloring assigns colors to vertices so adjacent vertices differ."},
+
+{cat:"DSA",level:"Hard",q:"What is Network Flow?",a:"Network flow calculates maximum flow from source to sink."},
+
+{cat:"DSA",level:"Hard",q:"What is Ford Fulkerson Algorithm?",a:"Ford Fulkerson computes maximum flow using augmenting paths."},
+
+{cat:"DSA",level:"Hard",q:"What is Edmonds Karp Algorithm?",a:"Edmonds Karp is an implementation of Ford Fulkerson using BFS."},
+
+{cat:"DSA",level:"Hard",q:"What is Minimum Spanning Tree?",a:"MST connects all vertices with minimum total edge weight."},
+
+{cat:"DSA",level:"Hard",q:"What is A* Algorithm?",a:"A* is a pathfinding algorithm using heuristics."},
+
+{cat:"DSA",level:"Hard",q:"What is Heuristic Function?",a:"Heuristic estimates cost to reach goal in search algorithms."},
+
+{cat:"DSA",level:"Hard",q:"What is Bloom Filter?",a:"Bloom filter is a probabilistic data structure used to test membership efficiently."},
+
+{cat:"DSA",level:"Hard",q:"What is Skip List?",a:"Skip list is a probabilistic data structure allowing fast search similar to balanced trees."},
+
+{cat:"DSA",level:"Hard",q:"What is Rope Data Structure?",a:"Rope efficiently stores large strings using trees."},
+
+{cat:"DSA",level:"Hard",q:"What is Persistent Data Structure?",a:"Persistent structures preserve previous versions after modifications."},
+
+{cat:"DSA",level:"Hard",q:"What is Convex Hull?",a:"Convex hull is the smallest polygon enclosing all points."},
+
+{cat:"DSA",level:"Hard",q:"What is Graham Scan?",a:"Graham scan computes convex hull in O(n log n)."},
+
+{cat:"DSA",level:"Hard",q:"What is Line Sweep Algorithm?",a:"Line sweep processes events in sorted order for geometric problems."}
+],
+
+SQL : [
+{cat:"SQL",level:"Easy",q:"What is SQL?",a:"SQL (Structured Query Language) is used to store, retrieve, and manage data in relational databases."},
+
+{cat:"SQL",level:"Easy",q:"What is a Database?",a:"A database is an organized collection of structured information stored electronically."},
+
+{cat:"SQL",level:"Easy",q:"What is a Table?",a:"A table is a collection of rows and columns used to store data in a database."},
+
+{cat:"SQL",level:"Easy",q:"What is a Primary Key?",a:"A primary key uniquely identifies each record in a table and cannot contain NULL values."},
+
+{cat:"SQL",level:"Easy",q:"What is a Foreign Key?",a:"A foreign key links two tables by referencing the primary key of another table."},
+
+{cat:"SQL",level:"Easy",q:"What is a Candidate Key?",a:"A candidate key is any column that can uniquely identify rows in a table."},
+
+{cat:"SQL",level:"Easy",q:"What is a Composite Key?",a:"A composite key consists of two or more columns used together to uniquely identify rows."},
+
+{cat:"SQL",level:"Easy",q:"What is a Unique Key?",a:"A unique key ensures that all values in a column are different but may allow one NULL."},
+
+{cat:"SQL",level:"Easy",q:"What is NOT NULL constraint?",a:"NOT NULL ensures a column cannot store NULL values."},
+
+{cat:"SQL",level:"Easy",q:"What is DEFAULT constraint?",a:"DEFAULT assigns a default value when no value is provided."},
+
+{cat:"SQL",level:"Easy",q:"What is SELECT statement?",a:"SELECT retrieves data from a database table."},
+
+{cat:"SQL",level:"Easy",q:"What is WHERE clause?",a:"WHERE filters rows based on conditions."},
+
+{cat:"SQL",level:"Easy",q:"What is ORDER BY?",a:"ORDER BY sorts query results ascending or descending."},
+
+{cat:"SQL",level:"Easy",q:"What is GROUP BY?",a:"GROUP BY groups rows sharing a property for aggregate calculations."},
+
+{cat:"SQL",level:"Easy",q:"What is HAVING clause?",a:"HAVING filters grouped records after GROUP BY."},
+
+{cat:"SQL",level:"Easy",q:"What is COUNT()?",a:"COUNT() returns the number of rows."},
+
+{cat:"SQL",level:"Easy",q:"What is SUM()?",a:"SUM() calculates the total of numeric values."},
+
+{cat:"SQL",level:"Easy",q:"What is AVG()?",a:"AVG() returns the average value."},
+
+{cat:"SQL",level:"Easy",q:"What is MIN()?",a:"MIN() returns the smallest value."},
+
+{cat:"SQL",level:"Easy",q:"What is MAX()?",a:"MAX() returns the largest value."},
+
+{cat:"SQL",level:"Medium",q:"What is INNER JOIN?",a:"INNER JOIN returns rows that have matching values in both tables."},
+
+{cat:"SQL",level:"Medium",q:"What is LEFT JOIN?",a:"LEFT JOIN returns all rows from the left table and matching rows from the right."},
+
+{cat:"SQL",level:"Medium",q:"What is RIGHT JOIN?",a:"RIGHT JOIN returns all rows from the right table and matching rows from the left."},
+
+{cat:"SQL",level:"Medium",q:"What is FULL JOIN?",a:"FULL JOIN returns rows when there is a match in either table."},
+
+{cat:"SQL",level:"Medium",q:"What is CROSS JOIN?",a:"CROSS JOIN returns Cartesian product of two tables."},
+
+{cat:"SQL",level:"Medium",q:"What is SELF JOIN?",a:"SELF JOIN joins a table with itself."},
+
+{cat:"SQL",level:"Medium",q:"What is Subquery?",a:"A subquery is a query inside another query."},
+
+{cat:"SQL",level:"Medium",q:"What is Correlated Subquery?",a:"A correlated subquery depends on outer query values."},
+
+{cat:"SQL",level:"Medium",q:"What is View?",a:"A view is a virtual table based on a query."},
+
+{cat:"SQL",level:"Medium",q:"What is Index?",a:"An index improves query speed by allowing faster lookup."},
+
+{cat:"SQL",level:"Medium",q:"What is Clustered Index?",a:"Clustered index sorts and stores data rows in order."},
+
+{cat:"SQL",level:"Medium",q:"What is Non-Clustered Index?",a:"Non-clustered index stores pointers to actual data."},
+
+{cat:"SQL",level:"Medium",q:"What is Stored Procedure?",a:"A stored procedure is a saved SQL program executed in the database."},
+
+{cat:"SQL",level:"Medium",q:"What is Trigger?",a:"A trigger executes automatically in response to database events."},
+
+{cat:"SQL",level:"Medium",q:"What is Transaction?",a:"A transaction is a sequence of SQL operations executed as a single unit."},
+
+{cat:"SQL",level:"Medium",q:"What is COMMIT?",a:"COMMIT saves all changes made in a transaction."},
+
+{cat:"SQL",level:"Medium",q:"What is ROLLBACK?",a:"ROLLBACK undoes changes in a transaction."},
+
+{cat:"SQL",level:"Medium",q:"What is SAVEPOINT?",a:"SAVEPOINT allows partial rollback within a transaction."},
+
+{cat:"SQL",level:"Medium",q:"What is ACID properties?",a:"ACID ensures reliable transactions: Atomicity, Consistency, Isolation, Durability."},
+
+{cat:"SQL",level:"Medium",q:"What is Normalization?",a:"Normalization reduces redundancy and improves data integrity."},
+
+{cat:"SQL",level:"Medium",q:"What is First Normal Form?",a:"1NF removes repeating groups and ensures atomic values."},
+
+{cat:"SQL",level:"Medium",q:"What is Second Normal Form?",a:"2NF removes partial dependencies."},
+
+{cat:"SQL",level:"Medium",q:"What is Third Normal Form?",a:"3NF removes transitive dependencies."},
+
+{cat:"SQL",level:"Medium",q:"What is BCNF?",a:"BCNF ensures every determinant is a candidate key."},
+
+{cat:"SQL",level:"Hard",q:"What is Denormalization?",a:"Denormalization adds redundancy to improve performance."},
+
+{cat:"SQL",level:"Hard",q:"What is Execution Plan?",a:"Execution plan shows how SQL Server executes a query."},
+
+{cat:"SQL",level:"Hard",q:"What is Query Optimization?",a:"Query optimization improves performance by choosing efficient execution plans."},
+
+{cat:"SQL",level:"Hard",q:"What is Window Function?",a:"Window functions perform calculations across rows related to current row."},
+
+{cat:"SQL",level:"Hard",q:"What is ROW_NUMBER()?",a:"ROW_NUMBER assigns unique row numbers."},
+
+{cat:"SQL",level:"Hard",q:"What is RANK()?",a:"RANK assigns rank with gaps."},
+
+{cat:"SQL",level:"Hard",q:"What is DENSE_RANK()?",a:"DENSE_RANK assigns rank without gaps."},
+
+{cat:"SQL",level:"Hard",q:"What is LEAD()?",a:"LEAD accesses next row value."},
+
+{cat:"SQL",level:"Hard",q:"What is LAG()?",a:"LAG accesses previous row value."},
+
+{cat:"SQL",level:"Hard",q:"What is Partition By?",a:"Partition By divides result set into partitions."},
+
+{cat:"SQL",level:"Medium",q:"Difference between DELETE and TRUNCATE?",a:"DELETE removes rows individually, TRUNCATE removes all rows quickly."},
+
+{cat:"SQL",level:"Medium",q:"Difference between DROP and TRUNCATE?",a:"DROP deletes table structure, TRUNCATE deletes data only."},
+
+{cat:"SQL",level:"Medium",q:"Difference between CHAR and VARCHAR?",a:"CHAR is fixed length, VARCHAR is variable length."},
+
+{cat:"SQL",level:"Medium",q:"What is UNION?",a:"UNION combines results removing duplicates."},
+
+{cat:"SQL",level:"Medium",q:"What is UNION ALL?",a:"UNION ALL keeps duplicates."},
+
+{cat:"SQL",level:"Medium",q:"What is EXISTS?",a:"EXISTS checks if subquery returns rows."},
+
+{cat:"SQL",level:"Medium",q:"What is IN operator?",a:"IN checks if value matches any value in list."},
+
+{cat:"SQL",level:"Medium",q:"What is BETWEEN?",a:"BETWEEN filters values in range."},
+
+{cat:"SQL",level:"Medium",q:"What is LIKE?",a:"LIKE searches using patterns."},
+
+{cat:"SQL",level:"Medium",q:"What is Wildcard?",a:"Wildcard characters like % and _ are used in pattern matching."},
+
+{cat:"SQL",level:"Medium",q:"What is LIMIT?",a:"LIMIT restricts number of rows returned."},
+
+{cat:"SQL",level:"Medium",q:"What is OFFSET?",a:"OFFSET skips rows before returning results."},
+
+{cat:"SQL",level:"Medium",q:"What is Case Statement?",a:"CASE provides conditional logic in queries."},
+
+{cat:"SQL",level:"Medium",q:"What is COALESCE?",a:"COALESCE returns first non-null value."},
+
+{cat:"SQL",level:"Medium",q:"What is NULLIF?",a:"NULLIF returns NULL if two expressions are equal."},
+
+{cat:"SQL",level:"Medium",q:"What is DISTINCT?",a:"DISTINCT removes duplicate rows."},
+
+{cat:"SQL",level:"Medium",q:"What is Database Schema?",a:"Schema defines database structure including tables and relationships."},
+
+{cat:"SQL",level:"Medium",q:"What is Data Integrity?",a:"Data integrity ensures accuracy and consistency of data."},
+
+{cat:"SQL",level:"Medium",q:"What is Referential Integrity?",a:"Referential integrity ensures foreign keys match primary keys."},
+
+{cat:"SQL",level:"Medium",q:"What is Surrogate Key?",a:"Surrogate key is an artificial key like auto increment ID."},
+
+{cat:"SQL",level:"Medium",q:"What is Natural Key?",a:"Natural key is derived from real-world data."},
+
+{cat:"SQL",level:"Medium",q:"What is OLTP?",a:"OLTP systems handle real-time transactions."},
+
+{cat:"SQL",level:"Medium",q:"What is OLAP?",a:"OLAP systems handle analytical queries."},
+
+{cat:"SQL",level:"Medium",q:"What is Data Warehouse?",a:"A data warehouse stores large volumes of historical data."},
+
+{cat:"SQL",level:"Medium",q:"What is Star Schema?",a:"Star schema has one fact table connected to dimension tables."},
+
+{cat:"SQL",level:"Medium",q:"What is Snowflake Schema?",a:"Snowflake schema normalizes dimension tables."},
+
+{cat:"SQL",level:"Hard",q:"What is Sharding?",a:"Sharding splits database horizontally across servers."},
+
+{cat:"SQL",level:"Hard",q:"What is Replication?",a:"Replication copies data across servers for availability."},
+
+{cat:"SQL",level:"Hard",q:"What is CAP theorem?",a:"CAP states system can guarantee only two of Consistency, Availability, Partition tolerance."},
+
+{cat:"SQL",level:"Hard",q:"What is Isolation Level?",a:"Isolation level controls visibility of changes in transactions."},
+
+{cat:"SQL",level:"Hard",q:"What is Phantom Read?",a:"Phantom read occurs when new rows appear in repeated query."},
+
+{cat:"SQL",level:"Hard",q:"What is Dirty Read?",a:"Dirty read reads uncommitted data."},
+
+{cat:"SQL",level:"Hard",q:"What is Non Repeatable Read?",a:"Same row gives different result in same transaction."},
+
+{cat:"SQL",level:"Hard",q:"What is Deadlock in DB?",a:"Deadlock occurs when transactions wait for each other indefinitely."},
+
+{cat:"SQL",level:"Hard",q:"How to prevent deadlocks?",a:"Use proper indexing, consistent locking order, shorter transactions."},
+
+{cat:"SQL",level:"Hard",q:"What is Query Cache?",a:"Query cache stores result of executed queries for faster retrieval."},
+
+{cat:"SQL",level:"Hard",q:"What is Materialized View?",a:"Materialized view stores query results physically."},
+
+{cat:"SQL",level:"Hard",q:"What is Partitioning?",a:"Partitioning divides large tables into smaller pieces."},
+
+{cat:"SQL",level:"Easy",q:"What is SQL?",a:"SQL is used to store, retrieve and manage data in relational databases."},
+],
+
+PYTHON:[
+{cat:"Python",level:"Easy",q:"What is Python?",a:"Python is a high-level, interpreted, object-oriented programming language known for readability and simplicity."},
+
+{cat:"Python",level:"Easy",q:"What are Python features?",a:"Python features include dynamic typing, interpreted execution, object-oriented design, extensive libraries, and cross-platform support."},
+
+{cat:"Python",level:"Easy",q:"What is a variable in Python?",a:"A variable stores data values and does not require explicit declaration of type."},
+
+{cat:"Python",level:"Easy",q:"What are Python data types?",a:"Common data types include int, float, str, list, tuple, set, and dictionary."},
+
+{cat:"Python",level:"Easy",q:"Difference between list and tuple?",a:"Lists are mutable, tuples are immutable."},
+
+{cat:"Python",level:"Easy",q:"What is a dictionary?",a:"A dictionary stores key-value pairs and allows fast lookup."},
+
+{cat:"Python",level:"Easy",q:"What is a set?",a:"A set is an unordered collection of unique elements."},
+
+{cat:"Python",level:"Easy",q:"What is indentation in Python?",a:"Indentation defines blocks of code instead of braces."},
+
+{cat:"Python",level:"Easy",q:"What is a function?",a:"A function is a reusable block of code defined using def."},
+
+{cat:"Python",level:"Easy",q:"What is lambda function?",a:"A lambda function is an anonymous function defined using lambda keyword."},
+
+{cat:"Python",level:"Easy",q:"What is a module?",a:"A module is a file containing Python code and functions."},
+
+{cat:"Python",level:"Easy",q:"What is a package?",a:"A package is a collection of modules in directories."},
+
+{cat:"Python",level:"Easy",q:"What is PEP 8?",a:"PEP 8 is Python's style guide for writing readable code."},
+
+{cat:"Python",level:"Easy",q:"What is type casting?",a:"Type casting converts one data type to another using int(), float(), str()."},
+
+{cat:"Python",level:"Easy",q:"What is slicing?",a:"Slicing extracts a portion of a sequence using start:stop:step."},
+
+{cat:"Python",level:"Easy",q:"What is list comprehension?",a:"List comprehension provides a concise way to create lists."},
+
+{cat:"Python",level:"Easy",q:"What is range()?",a:"range() generates a sequence of numbers."},
+
+{cat:"Python",level:"Easy",q:"What is len()?",a:"len() returns the number of elements in a collection."},
+
+{cat:"Python",level:"Easy",q:"What is input()?",a:"input() reads user input from keyboard."},
+
+{cat:"Python",level:"Easy",q:"What is print()?",a:"print() outputs data to console."},
+
+{cat:"Python",level:"Medium",q:"What is OOP in Python?",a:"OOP organizes code using classes and objects to promote reusability and modularity."},
+
+{cat:"Python",level:"Medium",q:"What is a class?",a:"A class is a blueprint for creating objects."},
+
+{cat:"Python",level:"Medium",q:"What is an object?",a:"An object is an instance of a class."},
+
+{cat:"Python",level:"Medium",q:"What is inheritance?",a:"Inheritance allows a class to inherit properties from another class."},
+
+{cat:"Python",level:"Medium",q:"What is polymorphism?",a:"Polymorphism allows methods to behave differently based on object."},
+
+{cat:"Python",level:"Medium",q:"What is encapsulation?",a:"Encapsulation binds data and methods together and restricts access."},
+
+{cat:"Python",level:"Medium",q:"What is abstraction?",a:"Abstraction hides internal implementation and shows essential features."},
+
+{cat:"Python",level:"Medium",q:"What is __init__?",a:"__init__ is a constructor method executed when object is created."},
+
+{cat:"Python",level:"Medium",q:"What is self keyword?",a:"self refers to the current instance of the class."},
+
+{cat:"Python",level:"Medium",q:"What is method overloading?",a:"Python simulates overloading using default arguments."},
+
+{cat:"Python",level:"Medium",q:"What is method overriding?",a:"Child class redefines parent method."},
+
+{cat:"Python",level:"Medium",q:"What is exception handling?",a:"Exception handling uses try, except, finally to handle errors."},
+
+{cat:"Python",level:"Medium",q:"What is try block?",a:"try block contains code that may raise exception."},
+
+{cat:"Python",level:"Medium",q:"What is finally block?",a:"finally always executes regardless of exception."},
+
+{cat:"Python",level:"Medium",q:"What is raise keyword?",a:"raise triggers an exception manually."},
+
+{cat:"Python",level:"Medium",q:"What is file handling?",a:"File handling allows reading and writing files."},
+
+{cat:"Python",level:"Medium",q:"Modes in file handling?",a:"r, w, a, rb, wb are common modes."},
+
+{cat:"Python",level:"Medium",q:"What is read()?",a:"read() reads file contents."},
+
+{cat:"Python",level:"Medium",q:"What is write()?",a:"write() writes data to file."},
+
+{cat:"Python",level:"Medium",q:"What is append mode?",a:"Append adds data without deleting existing content."},
+
+{cat:"Python",level:"Medium",q:"What is Python interpreter?",a:"Interpreter executes Python code line by line."},
+
+{cat:"Python",level:"Medium",q:"What is pip?",a:"pip installs Python packages."},
+
+{cat:"Python",level:"Medium",q:"What is virtual environment?",a:"Virtual environment isolates project dependencies."},
+
+{cat:"Python",level:"Medium",q:"What is recursion?",a:"Recursion is a function calling itself."},
+
+{cat:"Python",level:"Medium",q:"What is map()?",a:"map() applies function to all elements."},
+
+{cat:"Python",level:"Medium",q:"What is filter()?",a:"filter() selects elements based on condition."},
+
+{cat:"Python",level:"Medium",q:"What is reduce()?",a:"reduce() reduces list to single value."},
+
+{cat:"Python",level:"Medium",q:"What is zip()?",a:"zip() combines multiple iterables."},
+
+{cat:"Python",level:"Medium",q:"What is enumerate()?",a:"enumerate() returns index and value pairs."},
+
+{cat:"Python",level:"Hard",q:"What is multithreading?",a:"Multithreading allows multiple threads to run concurrently."},
+
+{cat:"Python",level:"Hard",q:"What is multiprocessing?",a:"Multiprocessing runs processes in parallel using multiple CPU cores."},
+
+{cat:"Python",level:"Hard",q:"What is GIL?",a:"Global Interpreter Lock ensures only one thread executes Python bytecode at a time."},
+
+{cat:"Python",level:"Hard",q:"What is decorator?",a:"Decorator modifies function behavior without changing its code."},
+
+{cat:"Python",level:"Hard",q:"What is generator?",a:"Generator yields values one at a time using yield."},
+
+{cat:"Python",level:"Hard",q:"Difference between list and generator?",a:"List stores all values in memory, generator produces values on demand."},
+
+{cat:"Python",level:"Hard",q:"What is context manager?",a:"Context manager handles resource management using with statement."},
+
+{cat:"Python",level:"Hard",q:"What is __name__ == '__main__'?",a:"Ensures code runs only when file is executed directly."},
+
+{cat:"Python",level:"Hard",q:"What is monkey patching?",a:"Monkey patching modifies code at runtime."},
+
+{cat:"Python",level:"Hard",q:"What is metaclass?",a:"Metaclass defines behavior of classes."},
+
+{cat:"Python",level:"Hard",q:"What is shallow copy?",a:"Shallow copy copies references."},
+
+{cat:"Python",level:"Hard",q:"What is deep copy?",a:"Deep copy duplicates objects completely."},
+
+{cat:"Python",level:"Hard",q:"What is memory management in Python?",a:"Python uses reference counting and garbage collection."},
+
+{cat:"Python",level:"Hard",q:"What is garbage collection?",a:"Garbage collection frees unused memory automatically."},
+
+{cat:"Python",level:"Hard",q:"What is async programming?",a:"Async programming allows non-blocking execution using async and await."},
+
+{cat:"Python",level:"Hard",q:"What is asyncio?",a:"asyncio provides asynchronous programming support."},
+
+{cat:"Python",level:"Hard",q:"What is REST API in Python?",a:"REST API is implemented using frameworks like Flask and FastAPI."},
+
+{cat:"Python",level:"Hard",q:"What is Flask?",a:"Flask is a lightweight web framework."},
+
+{cat:"Python",level:"Hard",q:"What is Django?",a:"Django is a full-stack web framework."},
+
+{cat:"Python",level:"Hard",q:"Difference Flask vs Django?",a:"Flask is lightweight, Django is full-featured."},
+
+{cat:"Python",level:"Hard",q:"What is NumPy?",a:"NumPy supports numerical computations."},
+
+{cat:"Python",level:"Hard",q:"What is Pandas?",a:"Pandas is used for data analysis and manipulation."},
+
+{cat:"Python",level:"Hard",q:"What is Matplotlib?",a:"Matplotlib is used for plotting graphs."},
+
+{cat:"Python",level:"Hard",q:"What is Seaborn?",a:"Seaborn is a statistical visualization library."},
+
+{cat:"Python",level:"Hard",q:"What is Scikit-learn?",a:"Scikit-learn is used for machine learning."},
+
+{cat:"Python",level:"Hard",q:"What is TensorFlow?",a:"TensorFlow is a deep learning framework."},
+
+{cat:"Python",level:"Hard",q:"What is PyTorch?",a:"PyTorch is a deep learning library."},
+
+{cat:"Python",level:"Hard",q:"What is Web scraping?",a:"Web scraping extracts data using BeautifulSoup or Scrapy."},
+
+{cat:"Python",level:"Hard",q:"What is BeautifulSoup?",a:"BeautifulSoup parses HTML and XML documents."},
+
+{cat:"Python",level:"Hard",q:"What is Selenium?",a:"Selenium automates browsers."},
+
+{cat:"Python",level:"Hard",q:"What is JSON?",a:"JSON is a lightweight data interchange format."},
+
+{cat:"Python",level:"Hard",q:"What is pickle?",a:"pickle serializes Python objects."},
+
+{cat:"Python",level:"Hard",q:"What is logging module?",a:"Logging records program events and errors."},
+
+{cat:"Python",level:"Hard",q:"What is unit testing?",a:"Unit testing verifies individual components."},
+
+{cat:"Python",level:"Hard",q:"What is pytest?",a:"pytest is a testing framework."},
+
+{cat:"Python",level:"Hard",q:"What is CI/CD?",a:"CI/CD automates build, test, and deployment."},
+],
+
+JAVA: [
+  /* JAVA QUESTIONS */
+
+{cat:"JAVA",level:"Easy",q:"What is Java?",a:"Java is a high-level, object-oriented, platform-independent programming language developed by Sun Microsystems. It follows the principle of Write Once Run Anywhere (WORA) using the JVM."},
+
+{cat:"JAVA",level:"Easy",q:"What are the main features of Java?",a:"Key features include platform independence, object-oriented programming, automatic memory management, multithreading, security, and robustness."},
+
+{cat:"JAVA",level:"Easy",q:"What is JVM?",a:"JVM (Java Virtual Machine) is an engine that executes Java bytecode. It provides platform independence and manages memory and execution."},
+
+{cat:"JAVA",level:"Easy",q:"What is JDK?",a:"JDK (Java Development Kit) is a software package that includes tools for developing Java programs such as compiler, debugger, and JVM."},
+
+{cat:"JAVA",level:"Easy",q:"What is JRE?",a:"JRE (Java Runtime Environment) provides libraries and JVM required to run Java applications."},
+
+{cat:"JAVA",level:"Easy",q:"What is OOP?",a:"Object-Oriented Programming is a programming paradigm based on objects containing data and methods. Core concepts are encapsulation, inheritance, polymorphism, and abstraction."},
+
+{cat:"JAVA",level:"Easy",q:"What is a Class?",a:"A class is a blueprint or template used to create objects. It defines properties and methods."},
+
+{cat:"JAVA",level:"Easy",q:"What is an Object?",a:"An object is an instance of a class that contains state and behavior."},
+
+{cat:"JAVA",level:"Easy",q:"What is a Constructor?",a:"A constructor is a special method used to initialize objects. It has the same name as the class and no return type."},
+
+{cat:"JAVA",level:"Easy",q:"What is Method Overloading?",a:"Method overloading allows multiple methods with the same name but different parameter lists in the same class."},
+
+{cat:"JAVA",level:"Medium",q:"What is Method Overriding?",a:"Method overriding allows a subclass to provide a specific implementation of a method already defined in the parent class."},
+
+{cat:"JAVA",level:"Easy",q:"What is Inheritance?",a:"Inheritance allows one class to acquire properties and methods of another class, promoting code reuse."},
+
+{cat:"JAVA",level:"Easy",q:"What is Encapsulation?",a:"Encapsulation is the wrapping of data and methods into a single unit and restricting direct access to variables using access modifiers."},
+
+{cat:"JAVA",level:"Easy",q:"What is Abstraction?",a:"Abstraction hides internal implementation details and shows only essential features to the user."},
+
+{cat:"JAVA",level:"Medium",q:"What is Polymorphism?",a:"Polymorphism allows methods to behave differently based on input or object type. It includes compile-time and runtime polymorphism."},
+
+{cat:"JAVA",level:"Medium",q:"Difference between Abstract class and Interface?",a:"Abstract classes can have both abstract and concrete methods. Interfaces contain abstract methods and support multiple inheritance."},
+
+{cat:"JAVA",level:"Medium",q:"What is a Package?",a:"A package is a namespace that groups related classes and interfaces together."},
+
+{cat:"JAVA",level:"Medium",q:"What is Exception Handling?",a:"Exception handling manages runtime errors using try, catch, finally, throw, and throws."},
+
+{cat:"JAVA",level:"Medium",q:"Difference between Checked and Unchecked Exceptions?",a:"Checked exceptions are checked at compile time while unchecked exceptions occur at runtime."},
+
+{cat:"JAVA",level:"Medium",q:"What is Garbage Collection?",a:"Garbage collection automatically removes unused objects from memory to free resources."},
+
+{cat:"JAVA",level:"Medium",q:"What is String?",a:"String is an immutable class in Java used to store character sequences."},
+
+{cat:"JAVA",level:"Medium",q:"Difference between String, StringBuilder, and StringBuffer?",a:"String is immutable. StringBuilder is mutable and faster but not thread-safe. StringBuffer is mutable and thread-safe."},
+
+{cat:"JAVA",level:"Medium",q:"What is Multithreading?",a:"Multithreading allows multiple threads to execute concurrently to improve performance."},
+
+{cat:"JAVA",level:"Medium",q:"What is a Thread?",a:"A thread is a lightweight subprocess that runs independently."},
+
+{cat:"JAVA",level:"Medium",q:"What is Synchronization?",a:"Synchronization controls access to shared resources to prevent data inconsistency."},
+
+{cat:"JAVA",level:"Medium",q:"What is a Collection Framework?",a:"Java Collection Framework provides classes and interfaces to store and manipulate groups of objects."},
+
+{cat:"JAVA",level:"Medium",q:"Difference between ArrayList and LinkedList?",a:"ArrayList uses dynamic arrays and is faster for access. LinkedList uses nodes and is faster for insertion and deletion."},
+
+{cat:"JAVA",level:"Medium",q:"Difference between HashMap and HashTable?",a:"HashMap is not synchronized and allows null values. HashTable is synchronized and does not allow null keys or values."},
+
+{cat:"JAVA",level:"Hard",q:"What is Lambda Expression?",a:"Lambda expressions provide a concise way to represent anonymous functions and are mainly used with functional interfaces."},
+
+{cat:"JAVA",level:"Hard",q:"What is Stream API?",a:"Stream API is used to process collections of objects in a functional style using operations like filter, map, and reduce."}
+
+],
+JAVASCRIPT:[
+/* JAVASCRIPT QUESTIONS */
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is JavaScript?",a:"JavaScript is a high-level, interpreted programming language used to make web pages interactive. It runs in the browser and also on servers using Node.js."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"Difference between var, let, and const?",a:"var is function scoped and can be redeclared. let is block scoped and can be updated but not redeclared. const is block scoped and cannot be updated or redeclared."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is a variable?",a:"A variable is a container used to store data values. In JavaScript, variables can be declared using var, let, or const."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What are data types in JavaScript?",a:"Common data types include Number, String, Boolean, Undefined, Null, Object, and Symbol."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is typeof operator?",a:"The typeof operator is used to check the data type of a variable."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is a function?",a:"A function is a block of reusable code that performs a specific task and can be called multiple times."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is an arrow function?",a:"Arrow functions provide a shorter syntax for writing functions and do not bind their own this value."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is an array?",a:"An array is a special variable that can store multiple values in a single variable."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"How do you loop through an array?",a:"You can use for loop, forEach, map, or for...of loop to iterate through an array."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is DOM?",a:"DOM (Document Object Model) represents the HTML document as a tree structure and allows JavaScript to manipulate elements."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is event handling?",a:"Event handling allows JavaScript to respond to user actions such as clicks, keyboard input, or mouse movement."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is event bubbling?",a:"Event bubbling means an event propagates from the target element up to its parent elements."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is event delegation?",a:"Event delegation uses a single event listener on a parent element to handle events on multiple child elements."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is closure?",a:"A closure is a function that remembers variables from its outer scope even after the outer function has finished executing."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is hoisting?",a:"Hoisting is JavaScript’s behavior of moving variable and function declarations to the top of their scope before execution."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"Difference between == and === ?",a:"== compares values after type conversion, while === compares both value and type."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is JSON?",a:"JSON (JavaScript Object Notation) is a lightweight data format used for storing and exchanging data."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is localStorage?",a:"localStorage allows storing data in the browser with no expiration time."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is sessionStorage?",a:"sessionStorage stores data for one session and clears when the tab is closed."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is asynchronous programming?",a:"Asynchronous programming allows tasks to run without blocking the main thread using callbacks, promises, or async/await."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is a Promise?",a:"A Promise represents a value that may be available now, later, or never. It has states: pending, fulfilled, and rejected."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is async/await?",a:"async/await simplifies working with promises by allowing asynchronous code to look synchronous."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is fetch API?",a:"Fetch API is used to make HTTP requests to servers and retrieve data asynchronously."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is this keyword?",a:"this refers to the object that is executing the current function."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is spread operator?",a:"The spread operator (...) expands arrays or objects into individual elements."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is destructuring?",a:"Destructuring allows unpacking values from arrays or properties from objects into variables."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is debounce?",a:"Debounce limits how often a function executes by delaying execution until after a certain time has passed."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is throttle?",a:"Throttle ensures a function executes at most once in a specified time interval."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is event loop?",a:"The event loop handles asynchronous callbacks by pushing tasks from the queue to the call stack when it is empty."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is prototype in JavaScript?",a:"Every JavaScript object has a prototype that allows inheritance of properties and methods."},
+{cat:"JAVASCRIPT",level:"Easy",q:"What is NaN in JavaScript?",a:"NaN stands for 'Not a Number'. It represents a value that is not a valid number, usually resulting from invalid mathematical operations."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is undefined?",a:"undefined means a variable has been declared but not assigned a value."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is null?",a:"null represents an intentional absence of any value and is assigned manually."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"Difference between null and undefined?",a:"undefined means a variable is declared but not assigned. null is an assigned value representing no value."},
+
+{cat:"JAVASCRIPT",level:"Easy",q:"What is an object in JavaScript?",a:"An object is a collection of key-value pairs used to store related data and functions."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is a callback function?",a:"A callback function is a function passed as an argument to another function and executed later."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is setTimeout?",a:"setTimeout executes a function once after a specified delay in milliseconds."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is setInterval?",a:"setInterval executes a function repeatedly at a fixed time interval."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"Difference between map() and forEach()?",a:"map() returns a new array after transformation, while forEach() executes a function on each element but does not return a new array."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is filter() method?",a:"filter() creates a new array with elements that satisfy a given condition."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is reduce()?",a:"reduce() executes a reducer function on each array element and returns a single accumulated result."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is template literal?",a:"Template literals use backticks (`) to allow multi-line strings and embedded expressions using ${}."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is strict mode?",a:"Strict mode enforces stricter parsing and error handling using 'use strict'."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is the difference between synchronous and asynchronous code?",a:"Synchronous code executes line by line, blocking execution. Asynchronous code allows tasks to run in the background without blocking."},
+
+{cat:"JAVASCRIPT",level:"Medium",q:"What is module in JavaScript?",a:"Modules allow splitting code into separate files and importing/exporting functionality using import and export."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is currying?",a:"Currying is a technique of transforming a function with multiple arguments into a sequence of functions each taking a single argument."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is memoization?",a:"Memoization is an optimization technique that stores results of expensive function calls and returns cached results when the same inputs occur."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is deep copy vs shallow copy?",a:"Shallow copy copies references to objects, while deep copy duplicates the entire structure."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is garbage collection in JavaScript?",a:"Garbage collection automatically frees memory occupied by objects that are no longer reachable."},
+
+{cat:"JAVASCRIPT",level:"Hard",q:"What is call(), apply(), and bind()?",a:"These methods control the value of 'this'. call() invokes immediately with arguments, apply() takes arguments as an array, and bind() returns a new function."}
+
+],
+
+OA:[
+  {cat:"OS",level:"Easy",q:"What is an Operating System?",a:"An Operating System (OS) is system software that manages hardware resources and provides services for computer programs. It acts as an interface between users and hardware."},
+
+{cat:"OS",level:"Easy",q:"What are the main functions of an OS?",a:"Process management, memory management, file system management, device management, and security are the main functions."},
+
+{cat:"OS",level:"Easy",q:"What is a Process?",a:"A process is a program in execution that includes program code, program counter, registers, and allocated resources."},
+
+{cat:"OS",level:"Easy",q:"What is a Thread?",a:"A thread is the smallest unit of CPU execution within a process. Multiple threads share the same memory space."},
+
+{cat:"OS",level:"Easy",q:"Difference between process and thread?",a:"Processes have separate memory spaces while threads share memory within a process. Threads are lighter and faster to create."},
+
+{cat:"OS",level:"Easy",q:"What is a Kernel?",a:"The kernel is the core component of an operating system that manages CPU, memory, and devices."},
+
+{cat:"OS",level:"Easy",q:"What is a system call?",a:"A system call is a mechanism that allows a program to request a service from the OS kernel."},
+
+{cat:"OS",level:"Easy",q:"What is multitasking?",a:"Multitasking allows multiple processes to run simultaneously by sharing CPU time."},
+
+{cat:"OS",level:"Easy",q:"What is multiprogramming?",a:"Multiprogramming keeps multiple programs in memory so CPU always has work to execute."},
+
+{cat:"OS",level:"Easy",q:"What is time-sharing?",a:"Time-sharing allows multiple users to share CPU time interactively."},
+
+{cat:"OS",level:"Medium",q:"What is CPU scheduling?",a:"CPU scheduling is the process of selecting a process from the ready queue to execute on the CPU."},
+
+{cat:"OS",level:"Medium",q:"What are scheduling algorithms?",a:"FCFS, SJF, Round Robin, Priority Scheduling, and Multilevel Queue are common CPU scheduling algorithms."},
+
+{cat:"OS",level:"Medium",q:"What is FCFS scheduling?",a:"First Come First Serve executes processes in the order they arrive."},
+
+{cat:"OS",level:"Medium",q:"What is Round Robin scheduling?",a:"Round Robin assigns a fixed time quantum to each process in cyclic order."},
+
+{cat:"OS",level:"Medium",q:"What is Priority scheduling?",a:"Processes are scheduled based on priority, higher priority executes first."},
+
+{cat:"OS",level:"Medium",q:"What is starvation?",a:"Starvation occurs when a process waits indefinitely because resources are always allocated to higher-priority processes."},
+
+{cat:"OS",level:"Medium",q:"What is aging?",a:"Aging gradually increases the priority of waiting processes to prevent starvation."},
+
+{cat:"OS",level:"Medium",q:"What is context switching?",a:"Context switching is saving the state of a process and loading another process state."},
+
+{cat:"OS",level:"Medium",q:"What is deadlock?",a:"Deadlock occurs when processes wait indefinitely for resources held by each other."},
+
+{cat:"OS",level:"Medium",q:"What are conditions for deadlock?",a:"Mutual exclusion, hold and wait, no preemption, and circular wait."},
+
+{cat:"OS",level:"Medium",q:"What is memory management?",a:"Memory management handles allocation and deallocation of memory to processes."},
+
+{cat:"OS",level:"Medium",q:"What is paging?",a:"Paging divides memory into fixed-size pages and frames to eliminate external fragmentation."},
+
+{cat:"OS",level:"Medium",q:"What is segmentation?",a:"Segmentation divides memory into variable-sized segments based on logical divisions."},
+
+{cat:"OS",level:"Medium",q:"Difference between paging and segmentation?",a:"Paging uses fixed-size blocks; segmentation uses variable-size blocks."},
+
+{cat:"OS",level:"Medium",q:"What is virtual memory?",a:"Virtual memory allows execution of processes larger than physical memory using disk space."},
+
+{cat:"OS",level:"Medium",q:"What is page fault?",a:"A page fault occurs when a process tries to access a page not in memory."},
+
+{cat:"OS",level:"Medium",q:"What is thrashing?",a:"Thrashing occurs when excessive paging reduces system performance."},
+
+{cat:"OS",level:"Medium",q:"What is fragmentation?",a:"Fragmentation is wasted memory space. Internal fragmentation occurs inside allocated memory, external outside."},
+
+{cat:"OS",level:"Medium",q:"What is swapping?",a:"Swapping moves processes between memory and disk to free memory."},
+
+{cat:"OS",level:"Medium",q:"What is spooling?",a:"Spooling temporarily stores jobs on disk before processing."},
+
+{cat:"OS",level:"Hard",q:"What is semaphore?",a:"Semaphore is a synchronization tool used to control access to shared resources using signaling."},
+
+{cat:"OS",level:"Hard",q:"What is mutex?",a:"Mutex is a mutual exclusion object allowing only one thread to access a resource at a time."},
+
+{cat:"OS",level:"Hard",q:"Difference between semaphore and mutex?",a:"Mutex allows one thread ownership; semaphore allows multiple permits."},
+
+{cat:"OS",level:"Hard",q:"What is critical section?",a:"Critical section is a part of code where shared resources are accessed."},
+
+{cat:"OS",level:"Hard",q:"What is race condition?",a:"Race condition occurs when multiple threads access shared data simultaneously causing inconsistent results."},
+
+{cat:"OS",level:"Hard",q:"What is inter-process communication?",a:"IPC allows processes to communicate using shared memory, pipes, message queues, or sockets."},
+
+{cat:"OS",level:"Hard",q:"What are pipes?",a:"Pipes allow communication between processes using a unidirectional data stream."},
+
+{cat:"OS",level:"Hard",q:"What is a zombie process?",a:"A zombie process is a terminated process whose parent has not yet read its exit status."},
+
+{cat:"OS",level:"Hard",q:"What is a daemon process?",a:"A daemon is a background process running independently."},
+
+{cat:"OS",level:"Hard",q:"What is booting?",a:"Booting is the process of starting a computer and loading the OS into memory."},
+
+{cat:"OS",level:"Hard",q:"What is kernel mode and user mode?",a:"Kernel mode has full access to hardware, user mode has restricted access."},
+
+{cat:"OS",level:"Hard",q:"What is demand paging?",a:"Pages are loaded into memory only when required."},
+
+{cat:"OS",level:"Hard",q:"What is page replacement?",a:"Page replacement selects which memory page to replace when memory is full."},
+
+{cat:"OS",level:"Hard",q:"What are page replacement algorithms?",a:"FIFO, LRU, Optimal, and Clock algorithms."},
+
+{cat:"OS",level:"Hard",q:"What is LRU?",a:"Least Recently Used replaces the page not used for the longest time."},
+
+{cat:"OS",level:"Hard",q:"What is FIFO page replacement?",a:"First loaded page is replaced first."},
+
+{cat:"OS",level:"Hard",q:"What is disk scheduling?",a:"Disk scheduling decides the order of disk I/O requests."},
+
+{cat:"OS",level:"Hard",q:"What are disk scheduling algorithms?",a:"FCFS, SSTF, SCAN, LOOK, C-SCAN."},
+
+{cat:"OS",level:"Hard",q:"What is SCAN algorithm?",a:"Disk head moves in one direction servicing requests, then reverses direction."},
+
+{cat:"OS",level:"Hard",q:"What is LOOK algorithm?",a:"LOOK moves only as far as the last request instead of going to disk end."},
+],
+HR:[
+{cat:"HR",level:"Easy",q:"Tell me about yourself."},
+{cat:"HR",level:"Easy",q:"Why do you want to work in this company?"},
+{cat:"HR",level:"Easy",q:"What are your strengths?"},
+{cat:"HR",level:"Easy",q:"What are your weaknesses?"},
+{cat:"HR",level:"Easy",q:"Where do you see yourself in 5 years?"},
+{cat:"HR",level:"Easy",q:"Why should we hire you?"},
+{cat:"HR",level:"Easy",q:"What motivates you?"},
+{cat:"HR",level:"Easy",q:"What are your hobbies?"},
+{cat:"HR",level:"Easy",q:"Describe yourself in three words."},
+{cat:"HR",level:"Easy",q:"What is your biggest achievement?"},
+
+{cat:"HR",level:"Easy",q:"Tell me about a time you worked in a team."},
+{cat:"HR",level:"Easy",q:"How do you handle stress?"},
+{cat:"HR",level:"Easy",q:"What are your career goals?"},
+{cat:"HR",level:"Easy",q:"Why did you choose your field of study?"},
+{cat:"HR",level:"Easy",q:"Are you willing to relocate?"},
+{cat:"HR",level:"Easy",q:"Are you comfortable working in shifts?"},
+{cat:"HR",level:"Easy",q:"What do you know about our company?"},
+{cat:"HR",level:"Easy",q:"What are your salary expectations?"},
+{cat:"HR",level:"Easy",q:"What do you do in your free time?"},
+{cat:"HR",level:"Easy",q:"What makes you unique?"},
+
+{cat:"HR",level:"Medium",q:"Describe a challenge you faced and how you overcame it."},
+{cat:"HR",level:"Medium",q:"Tell me about a time you failed."},
+{cat:"HR",level:"Medium",q:"How do you prioritize your work?"},
+{cat:"HR",level:"Medium",q:"How do you handle deadlines?"},
+{cat:"HR",level:"Medium",q:"Describe a conflict in a team and how you resolved it."},
+{cat:"HR",level:"Medium",q:"What is your leadership style?"},
+{cat:"HR",level:"Medium",q:"How do you handle criticism?"},
+{cat:"HR",level:"Medium",q:"What do you expect from your manager?"},
+{cat:"HR",level:"Medium",q:"What type of work environment do you prefer?"},
+{cat:"HR",level:"Medium",q:"How do you stay updated with industry trends?"},
+
+{cat:"HR",level:"Medium",q:"Tell me about a time you took initiative."},
+{cat:"HR",level:"Medium",q:"How do you manage multiple tasks?"},
+{cat:"HR",level:"Medium",q:"What is your proudest project?"},
+{cat:"HR",level:"Medium",q:"How do you handle pressure at work?"},
+{cat:"HR",level:"Medium",q:"Describe a situation where you had to learn something quickly."},
+{cat:"HR",level:"Medium",q:"How do you deal with difficult colleagues?"},
+{cat:"HR",level:"Medium",q:"What are your short-term goals?"},
+{cat:"HR",level:"Medium",q:"How do you ensure quality in your work?"},
+{cat:"HR",level:"Medium",q:"What is your biggest professional challenge?"},
+{cat:"HR",level:"Medium",q:"How do you handle repetitive tasks?"},
+
+{cat:"HR",level:"Hard",q:"Describe a situation where you disagreed with your manager."},
+{cat:"HR",level:"Hard",q:"Tell me about a time you handled a difficult customer."},
+{cat:"HR",level:"Hard",q:"What would you do if assigned a task you never did before?"},
+{cat:"HR",level:"Hard",q:"How do you handle feedback that you disagree with?"},
+{cat:"HR",level:"Hard",q:"What would you do if you missed a deadline?"},
+{cat:"HR",level:"Hard",q:"Describe a time you had to adapt to change."},
+{cat:"HR",level:"Hard",q:"What is the toughest decision you ever made?"},
+{cat:"HR",level:"Hard",q:"How do you handle workplace conflicts?"},
+{cat:"HR",level:"Hard",q:"Describe a time you worked under strict supervision."},
+{cat:"HR",level:"Hard",q:"Tell me about a time you handled responsibility."},
+
+{cat:"HR",level:"Hard",q:"What would you do if a teammate was not contributing?"},
+{cat:"HR",level:"Hard",q:"Describe a time when you exceeded expectations."},
+{cat:"HR",level:"Hard",q:"What would you do if you made a mistake at work?"},
+{cat:"HR",level:"Hard",q:"How do you handle multiple priorities?"},
+{cat:"HR",level:"Hard",q:"Describe your problem-solving approach."},
+{cat:"HR",level:"Hard",q:"How do you maintain work-life balance?"},
+{cat:"HR",level:"Hard",q:"What are your long-term aspirations?"},
+{cat:"HR",level:"Hard",q:"What inspires you the most?"},
+{cat:"HR",level:"Hard",q:"What type of manager do you work best with?"},
+{cat:"HR",level:"Hard",q:"How do you measure success?"},
+
+{cat:"HR",level:"Hard",q:"What do you do when you disagree with a team decision?"},
+{cat:"HR",level:"Hard",q:"Describe your leadership experience."},
+{cat:"HR",level:"Hard",q:"How do you handle constructive criticism?"},
+{cat:"HR",level:"Hard",q:"What would you do if given a task outside your role?"},
+{cat:"HR",level:"Hard",q:"What is your biggest fear in a job?"},
+{cat:"HR",level:"Hard",q:"What does professionalism mean to you?"},
+{cat:"HR",level:"Hard",q:"Describe a situation where you had to persuade someone."},
+{cat:"HR",level:"Hard",q:"What values are most important to you?"},
+{cat:"HR",level:"Hard",q:"How do you stay motivated in repetitive work?"},
+{cat:"HR",level:"Hard",q:"Do you prefer working alone or in a team?"}
+]
+
+};
+
+/* FLATTEN QUESTIONS */
+const allQuestions = Object.values(questionsData).flat();
+
+let completedSet = new Set();
+
+/* RENDER */
+function renderQuestions(){
+  const container=document.getElementById("questions");
+  container.innerHTML="";
+  const search=document.getElementById("search").value.toLowerCase();
+  const cat=document.getElementById("category").value;
+
+  allQuestions.forEach((item)=>{
+    if((cat==="All"||item.cat===cat) && item.q.toLowerCase().includes(search)){
+
+      const card=document.createElement("div");
+      card.className="q-card";
+
+      card.innerHTML=`
+        <div class="bookmark" onclick="bookmark(event)">☆</div>
+        <div class="meta">${item.cat} | ${item.level}</div>
+        <div class="q-title">${item.q}</div>
+        <button onclick="toggleAnswer(event)">Show Answer</button>
+        <div class="answer">${item.a}</div>
+      `;
+
+      container.appendChild(card);
+    }
+  });
+}
+
+/* TOGGLE ANSWER */
+function toggleAnswer(e){
+  e.stopPropagation();
+  let ans=e.target.nextElementSibling;
+  ans.style.display = ans.style.display==="block"?"none":"block";
+  completedSet.add(ans.innerText);
+  updateProgress();
+}
+
+/* PROGRESS */
+function updateProgress(){
+  const percent=Math.min((completedSet.size/allQuestions.length)*100,100);
+  document.getElementById("progressFill").style.width=percent+"%";
+}
+
+/* BOOKMARK */
+function bookmark(e){
+  e.stopPropagation();
+  e.target.textContent = e.target.textContent==="☆"?"★":"☆";
+}
+
+document.getElementById("search").addEventListener("input",renderQuestions);
+document.getElementById("category").addEventListener("change",renderQuestions);
+
+renderQuestions();
+
+</script>
+
+</body>
+</html>

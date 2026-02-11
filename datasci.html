@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Science Roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* HEADER */
+header{
+  background:#ff0000;
+  color:#fff;
+  padding:40px 20px;
+  text-align:center;
+}
+
+header h1{
+  font-size:32px;
+}
+
+header p{
+  max-width:900px;
+  margin:15px auto;
+  font-size:16px;
+  line-height:1.6;
+}
+
+/* TIMELINE */
+.timeline{
+  max-width:900px;
+  margin:60px auto;
+  position:relative;
+  padding:0 20px;
+}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:4px;
+  background:#ff0000;
+  transform:translateX(-50%);
+}
+
+.step{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin-bottom:35px;
+}
+
+.card{
+  background:#fff;
+  border:2px solid #ff0000;
+  border-radius:12px;
+  padding:18px 22px;
+  width:80%;
+  position:relative;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition: all 0.25s ease;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow:0 12px 26px rgba(0,0,0,0.15);
+}
+
+.card.completed{
+  background:#e6ffe6;
+  border-color:#2ecc71;
+}
+
+.card.completed .step-title{
+  color:#2ecc71;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:-14px;
+  width:18px;
+  height:18px;
+  background:#ff0000;
+  border-radius:50%;
+  transform:translateX(-50%);
+}
+
+.step-title{
+  color:#ff0000;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.step-text{
+  font-size:15px;
+  line-height:1.5;
+}
+
+/* FOOTER */
+footer{
+  background:#141e19;
+  color:#fff;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:60px;
+}
+
+.footer-track{
+  display:inline-block;
+  background:#ff0000;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:8px;
+  margin:6px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.footer-track.completed{
+  background:#2ecc71;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <h1 class="nav-title">Data Science Roadmap: Beginner to Advanced</h1>
+</nav>
+
+<header>
+  <h1>DS</h1>
+  <p>
+    This all-in-one roadmap takes you from a complete beginner to a job-ready data scientist.
+    Master Python programming, data analysis, visualization, statistics, machine learning,
+    and real-world data workflows. With 10+ hands-on projects, real datasets, deployment skills,
+    and a polished portfolio, this roadmap is your step-by-step guide to breaking into data science
+    with confidence - no prior experience required
+  </p>
+
+  <ul style="max-width:900px; margin:20px auto 0; text-align:left; line-height:1.8;">
+    <li>Set clear goals and milestones for your coding journey</li>
+    <li>Break down complex topics into manageable daily tasks</li>
+    <li>Combine theory with hands-on coding practice</li>
+    <li>Stay consistent and code every day, even if it's just for 30 minutes</li>
+    <li>Join a coding community or find a study buddy for motivation, feedback, and accountability</li>
+    <li>Review and reflect on your progress regularly</li>
+  </ul>
+</header>
+
+<div class="timeline"></div>
+
+<footer>
+  <div class="footer-box">
+    <div><h3>Continue Learning with following tracks</h3></div>
+    <div class="footer-track">Model Deployment & Web Apps</div>
+    <div class="footer-track">Deploying Data Science Projects: From Jupyter to Web App</div>
+    <div class="footer-track">Learn how to package and deploy your machine learning models using Flask or Streamlit so others can interact with your work online</div>
+  </div>
+</footer>
+
+<script>
+const steps = [
+
+"[Phase 1]: Setup & Foundation",
+"Get Started with Data Science: Tools, Setup, and Environment",
+"Learn how to set up your development environment using Python, Jupyter, Git, and essential tools to prepare for your data science journey.",
+
+"[Phase 2]: Python Programming Essentials",
+"Python for Data Science: Zero to Basics",
+"Master the fundamentals of Python programming with a focus on data manipulation, logic building, and hands-on coding exercises tailored for data tasks",
+
+"[Phase 3]: Data Analysis with NumPy & Pandas",
+"Data Wrangling with Python: NumPy & Pandas",
+"Learn to manipulate and analyze data using NumPy arrays and Pandas DataFrames, empowering you to clean, transform, and explore datasets efficiently",
+
+"[Phase 4]: Data Visualization",
+"Data Storytelling: Visualizing Insights with Matplotlib, Seaborn & Plotly",
+"Master the art of visual communication by creating meaningful charts and dashboards to uncover patterns and share data-driven stories",
+
+"[Phase 5]: Statistics & Probability",
+"Statistics for Data Science: From Fundamentals to Inference",
+"Build a solid foundation in statistics and probability to understand data distributions, perform hypothesis testing, and draw meaningful conclusions.",
+
+"[Phase 6]: Machine Learning Foundations",
+"Machine Learning Made Simple: From Data to Model",
+"Dive into the world of machine learning with hands-on projects using scikit-learn. Learn how to train, evaluate, and deploy basic models for prediction and classification.",
+
+"[Phase 7]: Real-World Data & Feature Engineering",
+"From Raw to Refined: Real-World Data Science",
+"Learn to handle messy real-world data and enhance your model's performance through smart preprocessing and feature engineering techniques",
+
+"[Phase 8]: Advanced Machine Learning Techniques",
+"Beyond Basics: Advanced Machine Learning & Model Tuning",
+"Explore ensemble learning, gradient boosting, and model optimization methods to take your ML skills to the next level and win real-world challenges",
+
+"[Phase 9]: Databases, APIs & Web Scraping",
+"Data Collection Mastery: SQL, APIs, and Web Scraping",
+"Learn how to access and extract data from databases, APIs, and websites, and integrate them into your analysis pipelines",
+
+"[Phase 10]: Introduction to Deep Learning",
+"Deep Learning Fundamentals: Neural Networks with TensorFlow & PyTorch",
+"Get started with the building blocks of deep learning. Train neural networks and explore how machines can learn from images, text, and more"
+];
+
+const timeline = document.querySelector(".timeline");
+
+steps.forEach((text, i) => {
+  const step = document.createElement("div");
+  step.className = "step";
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+      <div class="step-title">Step ${i + 1}</div>
+      <div class="step-text">${text}</div>
+  `;
+
+  card.addEventListener("click", () => {
+    card.classList.toggle("completed");
+  });
+
+  step.appendChild(card);
+  timeline.appendChild(step);
+});
+
+// Footer clickable
+document.querySelectorAll(".footer-track").forEach(track => {
+  track.addEventListener("click", function() {
+    this.classList.toggle("completed");
+  });
+});
+function goBack(){
+  window.history.back();
+}
+</script>
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+</body>
+</html>

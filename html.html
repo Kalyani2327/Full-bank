@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Interview Questions</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", Arial, sans-serif;}
+
+body{background:#ffffff;color:#000;}
+
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:55px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+.header{
+  max-width:900px;
+  margin:30px auto;
+  text-align:center;
+  padding:0 20px;
+}
+
+.section{
+  max-width:900px;
+  margin:25px auto;
+  padding:25px;
+  border:2px solid #000;
+  border-radius:14px;
+  background:#fff;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{margin-bottom:10px;}
+
+.answer-title{
+  font-weight:700;
+  margin-top:10px;
+}
+
+p{
+  line-height:1.7;
+  margin-top:6px;
+  white-space:pre-line;
+}
+
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">HTML Interview Questions</div>
+</nav>
+
+<div class="header">
+<h1>HTML</h1>
+<p>
+Defines the structure of web pages using elements like headings, paragraphs, images, and links.
+It’s the backbone of any website, forming the content layer of web development.
+</p>
+</div>
+
+<!-- Questions -->
+
+<div class="section"><h2>1. What is HTML?</h2><div class="answer-title">Reference answer</div><p>HTML (HyperText Markup Language) is used to create web pages.
+It structures content using tags and elements.
+Browsers read HTML to display content.
+It's the foundation of all websites.</p></div>
+
+<div class="section"><h2>2. What is a tag in HTML?</h2><div class="answer-title">Reference answer</div><p>A tag is a keyword enclosed in angle brackets like &lt;p&gt;.
+It defines elements such as headings, paragraphs, and links.
+Most tags come in pairs: opening and closing.
+Some tags like &lt;img&gt; are self-closing.</p></div>
+
+<div class="section"><h2>3. What are HTML elements?</h2><div class="answer-title">Reference answer</div><p>HTML elements are building blocks of a webpage.
+They consist of a tag, content, and closing tag.
+Example: &lt;p&gt;Hello&lt;/p&gt; is a paragraph element.
+Some elements are empty and don't need closing tags.</p></div>
+
+<div class="section"><h2>4. What is the structure of an HTML document?</h2><div class="answer-title">Reference answer</div><p>Basic structure includes &lt;!DOCTYPE html&gt;, &lt;html&gt;, &lt;head&gt;, and &lt;body&gt;.
+&lt;head&gt; contains metadata, and &lt;body&gt; has visible content.
+The structure helps browsers understand and display the page.
+Always include &lt;!DOCTYPE html&gt; at the top.</p></div>
+
+<div class="section"><h2>5. What is the difference between HTML and HTML5?</h2><div class="answer-title">Reference answer</div><p>HTML5 is the latest version of HTML with new features.
+It includes semantic tags, audio/video support, and APIs.
+It's backward compatible and mobile-friendly.
+Improves performance and structure.</p></div>
+
+<div class="section"><h2>6. What is the use of the &lt;head&gt; tag?</h2><div class="answer-title">Reference answer</div><p>The &lt;head&gt; holds metadata about the webpage.
+It includes &lt;title&gt;, meta tags, stylesheets, and scripts.
+Content inside &lt;head&gt; doesn’t appear on the page.
+It helps browsers and search engines.</p></div>
+
+<div class="section"><h2>7. What are meta tags in HTML?</h2><div class="answer-title">Reference answer</div><p>Meta tags provide information like charset, description, and viewport.
+They go inside the &lt;head&gt; section.
+They improve SEO and control page behavior.
+Example: &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;.</p></div>
+
+<div class="section"><h2>8. What is the purpose of the &lt;title&gt; tag?</h2><div class="answer-title">Reference answer</div><p>It defines the title of the page shown in browser tabs.
+Located inside the &lt;head&gt; section.
+Important for SEO and user experience.
+Only one &lt;title&gt; tag should be used.</p></div>
+
+<div class="section"><h2>9. What are semantic elements?</h2><div class="answer-title">Reference answer</div><p>Semantic elements describe the meaning of content.
+Examples: &lt;article&gt;, &lt;section&gt;, &lt;nav&gt;, &lt;footer&gt;.
+They improve readability and accessibility.
+Used heavily in HTML5.</p></div>
+
+<div class="section"><h2>10. Difference between &lt;div&gt; and &lt;section&gt;?</h2><div class="answer-title">Reference answer</div><p>&lt;div&gt; is a generic container without meaning.
+&lt;section&gt; is semantic and used for related content blocks.
+Both are block-level elements.
+Use &lt;section&gt; when content has a purpose.</p></div>
+
+<div class="section"><h2>11. How is accessibility implemented in HTML?</h2><div class="answer-title">Reference answer</div><p>Use semantic tags, alt attributes for images, and ARIA roles.
+Proper headings and labels improve screen reader compatibility.
+Accessible forms need label tags.
+Improves usability for all users.</p></div>
+
+<div class="section"><h2>12. What is the difference between id and class?</h2><div class="answer-title">Reference answer</div><p>id is unique and used once per page.
+class can be reused on multiple elements.
+Both are used for styling and scripting.
+Example: id="header", class="menu-item".</p></div>
+
+<div class="section"><h2>13. What is the &lt;meta charset="UTF-8"&gt; tag?</h2><div class="answer-title">Reference answer</div><p>It defines the character encoding as UTF-8.
+UTF-8 supports most languages and symbols.
+Should be placed inside &lt;head&gt;.
+Improves text rendering across browsers.</p></div>
+
+<div class="section"><h2>14. What are void (self-closing) elements?</h2><div class="answer-title">Reference answer</div><p>Void elements don’t require a closing tag.
+Examples: &lt;img&gt;, &lt;br&gt;, &lt;hr&gt;, &lt;input&gt;.
+They are self-contained and end with / optionally.
+Used when no content is inside.</p></div>
+
+<div class="section"><h2>15. How to embed images in HTML?</h2><div class="answer-title">Reference answer</div><p>Use &lt;img&gt; with src and alt attributes.
+Example: &lt;img src="logo.png" alt="Company Logo"&gt;.
+alt provides accessibility and fallback text.
+You can also control width and height via attributes or CSS.</p></div>
+
+<div class="section"><h2>16. What is the difference between absolute and relative paths?</h2><div class="answer-title">Reference answer</div><p>Relative paths link to files within your project folder.
+Absolute paths link to full URLs with domain names.
+Use relative for internal resources and absolute for external links.
+Example: images/photo.jpg vs https://site.com/photo.jpg.</p></div>
+
+<div class="section"><h2>17. How to create hyperlinks in HTML?</h2><div class="answer-title">Reference answer</div><p>Use the &lt;a&gt; tag with the href attribute.
+Example: &lt;a href="https://example.com"&gt;Visit&lt;/a&gt;.
+You can open links in new tabs using target="_blank".
+It's used for navigation and linking.</p></div>
+
+<div class="section"><h2>18. What is the difference between &lt;span&gt; and &lt;div&gt;?</h2><div class="answer-title">Reference answer</div><p>&lt;span&gt; is inline, used to style small portions of text.
+&lt;div&gt; is block-level, used for layout and grouping.
+Both are non-semantic and often styled with CSS.
+Use appropriately based on content.</p></div>
+
+<div class="section"><h2>19. How do you embed a video in HTML5?</h2><div class="answer-title">Reference answer</div><p>Use the &lt;video&gt; tag with controls and src.
+Example: &lt;video controls src="movie.mp4"&gt;&lt;/video&gt;.
+Supports multiple formats and fallback content.
+Can autoplay, loop, and be styled with CSS.</p></div>
+
+<div class="section"><h2>20. What is the &lt;iframe&gt; tag used for?</h2><div class="answer-title">Reference answer</div><p>Embeds another webpage or external content.
+Example: YouTube videos, Google Maps, etc.
+Use src for the URL and set width/height.
+Example: &lt;iframe src="page.html"&gt;&lt;/iframe&gt;.</p></div>
+
+<div class="section"><h2>21. What are HTML form elements?</h2><div class="answer-title">Reference answer</div><p>They collect user input and include tags like &lt;input&gt;, &lt;textarea&gt;, &lt;select&gt;, and &lt;button&gt;.
+Used inside a &lt;form&gt; tag.
+Supports various types like text, email, number.
+Data is usually submitted to a server.</p></div>
+
+<div class="section"><h2>22. How to label form inputs properly?</h2><div class="answer-title">Reference answer</div><p>Use the &lt;label&gt; tag with for attribute matching the input id.
+Improves accessibility and form usability.
+Example: &lt;label for="email"&gt;Email&lt;/label&gt; &lt;input id="email"&gt;.
+Clicking the label focuses the input.</p></div>
+
+<div class="section"><h2>23. What are input types in HTML5?</h2><div class="answer-title">Reference answer</div><p>HTML5 introduced new types like email, url, date, range, and color.
+Each provides appropriate validation and UI.
+Example: &lt;input type="email"&gt;.
+Improves user experience and data integrity.</p></div>
+
+<div class="section"><h2>24. What is the use of placeholder and required attributes?</h2><div class="answer-title">Reference answer</div><p>placeholder shows hint text in inputs.
+required makes fields mandatory before submission.
+Example: &lt;input type="text" placeholder="Name" required&gt;.
+Used for better form UX.</p></div>
+
+<div class="section"><h2>25. How can we validate forms in HTML5?</h2><div class="answer-title">Reference answer</div><p>HTML5 provides built-in validation like required, min, pattern, etc.
+No need for JavaScript for basic checks.
+Browsers show error messages automatically.
+Improves security and reduces errors.</p></div>
+
+<div class="section"><h2>26. What is the &lt;script&gt; tag used for?</h2><div class="answer-title">Reference answer</div><p>Embeds or links JavaScript to the HTML page.
+Placed inside &lt;head&gt; or before &lt;/body&gt;.
+Example: &lt;script src="app.js"&gt;&lt;/script&gt;.
+Used to make the page interactive.</p></div>
+
+<div class="section"><h2>27. What is the &lt;link&gt; tag used for?</h2><div class="answer-title">Reference answer</div><p>Links external resources like CSS files.
+Placed inside the &lt;head&gt; section.
+Example: &lt;link rel="stylesheet" href="style.css"&gt;.
+Doesn’t display any content on the page.</p></div>
+
+<div class="section"><h2>28. What is the difference between &lt;strong&gt; and &lt;b&gt;?</h2><div class="answer-title">Reference answer</div><p>&lt;strong&gt; gives importance and semantic meaning.
+&lt;b&gt; only styles text bold without meaning.
+Use &lt;strong&gt; for accessibility and SEO.
+Example: &lt;strong&gt;Important&lt;/strong&gt;.</p></div>
+
+<div class="section"><h2>29. How can we comment in HTML?</h2><div class="answer-title">Reference answer</div><p>Use &lt;!-- comment text here --&gt;.
+Comments are ignored by browsers.
+Useful for code explanation and debugging.
+Avoid nesting comments.</p></div>
+
+<div class="section"><h2>30. What are the new APIs in HTML5?</h2><div class="answer-title">Reference answer</div><p>HTML5 includes APIs like Geolocation, Web Storage, and Canvas.
+They add advanced browser functionality.
+Example: Local Storage for storing data offline.
+APIs enhance interactivity and offline support.</p></div>
+
+<div class="section"><h2>31. What is the use of &lt;canvas&gt; and &lt;svg&gt;?</h2><div class="answer-title">Reference answer</div><p>Both are used to draw graphics in the browser.
+&lt;canvas&gt; uses JavaScript for rendering 2D/3D graphics.
+&lt;svg&gt; is XML-based for scalable vector graphics.
+&lt;canvas&gt; is good for games; &lt;svg&gt; for diagrams.</p></div>
+
+<div class="section"><h2>32. Build a portfolio webpage</h2><div class="answer-title">Reference answer</div><p>Use HTML to structure sections like About, Projects, and Contact, with proper semantic elements.</p></div>
+
+<div class="section"><h2>33. Create a login form.</h2><div class="answer-title">Reference answer</div><p>Design a login form with fields for username, password, and a submit button.</p></div>
+
+<div class="section"><h2>34. Develop a responsive webpage.</h2><div class="answer-title">Reference answer</div><p>Use HTML with media queries to create a webpage that adapts to different screen sizes.</p></div>
+
+<div class="section"><h2>35. How would you ensure accessibility in an HTML document?</h2><div class="answer-title">Reference answer</div><p>Use semantic HTML, provide descriptive alt text for images, and ensure proper tab order and ARIA roles.</p></div>
+
+<div class="section"><h2>36. What are meta tags, and why are they important?</h2><div class="answer-title">Reference answer</div><p>Meta tags provide metadata about a webpage, like description, keywords, and viewport settings, which are essential for SEO and responsive design.</p></div>
+
+<div class="section"><h2>37. What is the purpose of the &lt;picture&gt; element?</h2><div class="answer-title">Reference answer</div><p>The &lt;picture&gt; element allows specifying multiple image sources for responsive or art-directed images.</p></div>
+
+<div class="section"><h2>38. Create a static webpage.</h2><div class="answer-title">Reference answer</div><p>Design a simple webpage with a header, footer, and content sections using HTML.</p></div>
+
+<div class="section"><h2>39. Build a table with data.</h2><div class="answer-title">Reference answer</div><p>Use the &lt;table&gt; element to create a table displaying data like student grades or product prices.</p></div>
+
+<div class="section"><h2>40. Design a navigation bar.</h2><div class="answer-title">Reference answer</div><p>Create a navigation bar with links using &lt;nav&gt; and &lt;ul&gt; elements.</p></div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

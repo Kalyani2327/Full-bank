@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interview Prep App</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* BODY */
+body {
+  background: #ffffff;
+  color: #000000;
+  position: relative;
+}
+
+/* FULL PAGE RESPONSIVE WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* LOGO LEFT */
+.logo{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+/* TITLE CENTER */
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+  text-align:center;
+}
+
+/* DECORATOR LINE */
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.card {
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 14px;
+  padding: 25px;
+  text-decoration: none;
+  color: #000000;
+  transition: all 0.3s ease;
+  position: relative;
+  text-align: center;
+  font-size:18px;
+  font-weight:600;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: #ff0000;
+  border-radius: 14px 14px 0 0;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <img src="images/company-logo1.png" class="logo" alt="Logo">
+  <h1 class="nav-title">Coademic Interview Hub</h1>
+</nav>
+
+<div class="container">
+
+  <div class="grid">
+    <a class="card" href="companies.html">Company Based Questions</a>
+    <a class="card" href="tech.html">Technology Based</a>
+    <a class="card" href="aptitude.html">Aptitude</a>
+    <a class="card" href="softskills.html">Soft Skills & HR</a>
+    <a class="card" href="ats.html">ATS & Resume Tips</a>
+    <a class="card" href="roadmap.html">Roadmaps</a>
+    <a class="card" href="visual.html">Visual Practicals</a>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology Based Questions</title>
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:55px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+/* HEADER */
+.header{
+  max-width:900px;
+  margin:30px auto;
+  text-align:center;
+  padding:0 20px;
+}
+
+.header p{
+  color:#555;
+  line-height:1.6;
+}
+
+/* GRID */
+.grid{
+  max-width:1100px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+  gap:20px;
+  padding:0 20px;
+}
+
+/* CARD */
+.card{
+  border:2px solid #000;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  background:#fff;
+  position:relative;
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.icon{
+  font-size:38px;
+  color:#ff0000;
+  margin-bottom:10px;
+}
+
+.tech{
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.questions{
+  color:#555;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">Technology Based Questions</div>
+</nav>
+
+<div class="header">
+  <p>
+    Master full-stack development interviews with carefully curated questions.
+    Strengthen your knowledge in front-end, back-end, and databases to confidently tackle every round.
+  </p>
+</div>
+
+<div class="grid">
+
+<a href="html.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-html5"></i></div>
+    <div class="tech">HTML</div>
+    <div class="questions">40 Questions</div>
+  </div>
+</a>
+
+<a href="css.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-css3-alt"></i></div>
+    <div class="tech">CSS</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="javascript.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-js"></i></div>
+    <div class="tech">JavaScript</div>
+    <div class="questions">95 Questions</div>
+  </div>
+</a>
+
+<a href="react.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-react"></i></div>
+    <div class="tech">React</div>
+    <div class="questions">92 Questions</div>
+  </div>
+</a>
+
+<a href="redux.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-code-branch"></i></div>
+    <div class="tech">Redux</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="sql.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-database"></i></div>
+    <div class="tech">SQL</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="python.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-python"></i></div>
+    <div class="tech">Python</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="mongodb.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-leaf"></i></div>
+    <div class="tech">MongoDB</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="java.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-java"></i></div>
+    <div class="tech">Java</div>
+    <div class="questions">30 Questions</div>
+  </div>
+</a>
+
+<a href="algorithm.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-brain"></i></div>
+    <div class="tech">Algorithm</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="blockchain.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-link"></i></div>
+    <div class="tech">Blockchain</div>
+    <div class="questions">19 Questions</div>
+  </div>
+</a>
+
+<a href="datastructures.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-diagram-project"></i></div>
+    <div class="tech">Data Structures</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="express.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+    <div class="tech">ExpressJS</div>
+    <div class="questions">30 Questions</div>
+  </div>
+</a>
+
+<a href="git.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-git-alt"></i></div>
+    <div class="tech">Git</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="graphql.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-network-wired"></i></div>
+    <div class="tech">GraphQL</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="ml.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-robot"></i></div>
+    <div class="tech">Machine Learning</div>
+    <div class="questions">19 Questions</div>
+  </div>
+</a>
+
+<a href="nextjs.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-layer-group"></i></div>
+    <div class="tech">NextJS</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="nodejs.html">
+  <div class="card">
+    <div class="icon"><i class="fa-brands fa-node-js"></i></div>
+    <div class="tech">NodeJS</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+<a href="restapi.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-plug"></i></div>
+    <div class="tech">REST APIs</div>
+    <div class="questions">19 Questions</div>
+  </div>
+</a>
+
+<a href="typescript.html">
+  <div class="card">
+    <div class="icon"><i class="fa-solid fa-code"></i></div>
+    <div class="tech">TypeScript</div>
+    <div class="questions">39 Questions</div>
+  </div>
+</a>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

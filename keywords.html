@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATS Keyword Optimization Guide</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", Arial, sans-serif;}
+
+body{background:#ffffff;color:#000;}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:70px;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:45px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+/* SECTIONS */
+.section{
+  max-width:900px;
+  margin:30px auto;
+  padding:25px;
+  border:2px solid #000;
+  border-radius:14px;
+  background:#fff;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{margin-bottom:12px;}
+p{line-height:1.7;white-space:pre-line;}
+
+/* PROMPTS */
+.prompt{
+  background:#f4f4f4;
+  padding:15px;
+  border-radius:8px;
+  margin-top:10px;
+  white-space:pre-wrap;
+}
+
+/* COPY BUTTON */
+.copy-btn{
+  margin-top:12px;
+  background:#2ecc71;
+  border:none;
+  color:white;
+  padding:8px 16px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.copy-btn:hover{
+  background:#27ae60;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">Rules & Regulations for Keyword Optimization (ATS-Friendly Resume)</div>
+</nav>
+
+<!-- INTRO -->
+<div class="section">
+<p>Think of ATS like a search engine for resumes. If your resume doesn’t “speak the same language” as the job description, it won’t get shortlisted.</p>
+</div>
+
+<!-- RULES -->
+<div class="section">
+<h2>Rule 1: Use Keywords from the Job Description (JD)</h2>
+<p>Golden rule:
+👉 Job Description = Keyword Bible
+
+What to extract from JD:
+
+Skills (Python, SQL, Power BI)
+Tools (Git, Jira, AWS)
+Technologies (Machine Learning, REST APIs)
+Job Titles (Data Analyst, Software Engineer)
+Soft Skills (Communication, Teamwork)
+Certifications (AWS Certified, ITIL)
+
+🔴 Don’t guess keywords
+🟢 Always copy exact wording from JD</p>
+</div>
+
+<div class="section">
+<h2>Rule 2: Match Exact Keyword Variations</h2>
+<p>ATS may not understand synonyms.
+
+❌ Wrong      ✅ Correct
+JS           JavaScript
+OOP          Object-Oriented Programming
+ML           Machine Learning
+
+👉 Use full forms first, abbreviations later.</p>
+</div>
+
+<div class="section">
+<h2>Rule 3: Maintain Keyword Density</h2>
+<p>Ideal keyword repetition: 2–3 times
+
+Don’t stuff keywords unnaturally
+
+❌ Bad:
+Python Python Python Python SQL SQL SQL
+
+✅ Good:
+Developed Python scripts for data processing and SQL-based reporting.</p>
+</div>
+
+<div class="section">
+<h2>Rule 4: Place Keywords in ATS-Sensitive Sections</h2>
+<p>ATS scans sections in priority order:
+
+Summary
+Skills
+Experience
+Projects
+Certifications
+
+📌 Always include keywords in Skills + Experience + Projects</p>
+</div>
+
+<div class="section">
+<h2>Rule 5: Use Standard Resume Headings</h2>
+<p>❌ Avoid        ✅ Use
+My Journey      Professional Experience
+What I Know     Skills
+Achievements    Certifications / Projects</p>
+</div>
+
+<div class="section">
+<h2>Rule 6: Use Simple Formatting</h2>
+<p>✔ Use:
+PDF / DOCX
+Bullet points
+Left-aligned text
+
+❌ Avoid:
+Tables
+Columns
+Icons
+Images
+Headers/Footers</p>
+</div>
+
+<div class="section">
+<h2>Rule 7: Avoid Keyword Stuffing & Hidden Text</h2>
+<p>ATS can reject resumes that:
+Hide keywords in white text
+Repeat keywords unnaturally
+
+📛 ATS considers this manipulation.</p>
+</div>
+
+<div class="section">
+<h2>Rule 8: Customize Resume for Every Job</h2>
+<p>One resume ≠ all jobs.
+
+👉 Change:
+Summary
+Skill order
+Project descriptions
+
+Every application = fresh keyword tuning</p>
+</div>
+
+<div class="section">
+<h2>Rule 9: Use Action Verbs with Keywords</h2>
+<p>Examples:
+Developed REST APIs using Python and Flask
+Implemented CI/CD pipelines using GitHub Actions</p>
+</div>
+
+<div class="section">
+<h2>Rule 10: Add Industry-Standard Keywords</h2>
+<p>Example for Software roles:
+SDLC
+Agile
+Version Control
+Debugging
+Unit Testing</p>
+</div>
+
+<div class="section">
+<h2>How to Identify ATS Keywords</h2>
+<p>Step 1: Copy the Job Description  
+Step 2: Highlight repeated words  
+Step 3: Separate into categories:
+Technical Skills
+Tools
+Soft Skills
+Qualifications</p>
+</div>
+
+<!-- PROMPTS -->
+<div class="section">
+<h2>Prompt 1: Extract Keywords</h2>
+<div class="prompt" id="prompt1">
+Analyze the following job description and extract all ATS-friendly keywords.
+Categorize them into:
+1. Technical Skills
+2. Tools & Technologies
+3. Soft Skills
+4. Certifications
+5. Job Titles
+6. Action Verbs
+
+Job Description:
+[PASTE JD HERE]
+</div>
+<button class="copy-btn" onclick="copyText('prompt1')">Copy Prompt</button>
+</div>
+
+<div class="section">
+<h2>Prompt 2: Resume vs JD</h2>
+<div class="prompt" id="prompt2">
+Compare my resume with the job description below.
+Identify:
+1. Missing ATS keywords
+2. Low-frequency keywords
+3. Recommended keywords to add
+4. Keywords already optimized
+
+Job Description:
+[PASTE JD]
+
+Resume:
+[PASTE RESUME]
+</div>
+<button class="copy-btn" onclick="copyText('prompt2')">Copy Prompt</button>
+</div>
+
+<div class="section">
+<h2>Prompt 3: Skills Section</h2>
+<div class="prompt" id="prompt3">
+Create an ATS-friendly Skills section for a resume using the keywords from the job description below.
+Ensure industry-standard terminology and proper keyword density.
+
+Job Description:
+[PASTE JD]
+</div>
+<button class="copy-btn" onclick="copyText('prompt3')">Copy Prompt</button>
+</div>
+
+<div class="section">
+<h2>Prompt 4: Rewrite Experience</h2>
+<div class="prompt" id="prompt4">
+Rewrite my work experience to be ATS-optimized.
+Use strong action verbs and include keywords from the job description naturally.
+Avoid keyword stuffing.
+
+Job Description:
+[PASTE JD]
+
+Experience:
+[PASTE EXPERIENCE]
+</div>
+<button class="copy-btn" onclick="copyText('prompt4')">Copy Prompt</button>
+</div>
+
+<div class="section">
+<h2>Prompt 5: ATS Score</h2>
+<div class="prompt" id="prompt5">
+Act as an Applicant Tracking System.
+Score my resume against the job description out of 100.
+Explain:
+1. Keyword match percentage
+2. Missing keywords
+3. Section-wise optimization suggestions
+
+Job Description:
+[PASTE JD]
+
+Resume:
+[PASTE RESUME]
+</div>
+<button class="copy-btn" onclick="copyText('prompt5')">Copy Prompt</button>
+</div>
+
+<div class="section">
+<h2>Prompt 6: Fresher ATS Strategy</h2>
+<div class="prompt" id="prompt6">
+Create an ATS-optimized resume keyword strategy for a fresher.
+Focus on:
+- Academic projects
+- Internships
+- Tools and technologies
+- Transferable skills
+
+Job Description:
+[PASTE JD]
+</div>
+<button class="copy-btn" onclick="copyText('prompt6')">Copy Prompt</button>
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+<script>
+function copyText(id){
+  var text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text);
+  alert("Prompt Copied Successfully!");
+}
+</script>
+
+</body>
+</html>

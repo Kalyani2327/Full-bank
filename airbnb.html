@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Airbnb Interview Questions</title>
+<meta charset="UTF-8">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+/* QUESTION CARD */
+.question{
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+  position:relative;
+}
+
+.question::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  height:6px;
+  width:100%;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+.question h3{
+  color:#ff0000;
+  margin-bottom:10px;
+}
+
+.answer{
+  margin-top:10px;
+  line-height:1.6;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <h1 class="nav-title">Airbnb Interview Questions</h1>
+</nav>
+
+<div class="container">
+
+<div class="question">
+<h3>1. What do you know about Airbnb and its business model?</h3>
+<div class="answer">
+Airbnb is a peer-to-peer online platform that connects hosts offering accommodations with guests looking for short-term lodging. It provides various types of properties, including apartments, homes, and unique stays.
+</div>
+</div>
+
+<div class="question">
+<h3>2. Why do you want to work for Airbnb?</h3>
+<div class="answer">
+Airbnb is a disruptive company that has revolutionized the hospitality industry. The company's mission to create a world where anyone can belong anywhere aligns with my passion for travel and innovative solutions.
+</div>
+</div>
+
+<div class="question">
+<h3>3. How does Airbnb ensure the safety of its users?</h3>
+<div class="answer">
+Airbnb ensures safety by verifying identities, providing insurance coverage through the Host Guarantee program, offering guest and host reviews, and enforcing safety standards for properties.
+</div>
+</div>
+
+<div class="question">
+<h3>4. How does Airbnb's search algorithm work?</h3>
+<div class="answer">
+Airbnb’s search algorithm takes into account factors such as location, price, user reviews, amenities, and the host’s profile. It also personalizes results based on user preferences, behavior, and past bookings.
+</div>
+</div>
+
+<div class="question">
+<h3>5. How would you improve Airbnb's user experience?</h3>
+<div class="answer">
+I would focus on simplifying the booking process, enhancing the search filters, and integrating more personalized recommendations using AI. Improving the mobile app's UI and ensuring faster response times are also important.
+</div>
+</div>
+
+<div class="question">
+<h3>6. What is the role of Airbnb’s Instant Book feature?</h3>
+<div class="answer">
+Instant Book allows guests to instantly book a listing without waiting for host approval. It offers convenience for guests and ensures a quicker booking process. Hosts must meet certain criteria to enable this feature.
+</div>
+</div>
+
+<div class="question">
+<h3>7. How does Airbnb handle customer service issues?</h3>
+<div class="answer">
+Airbnb provides 24/7 customer support to handle issues between guests and hosts, including refunds, cancellations, and disputes. They offer various channels like chat, email, and phone support.
+</div>
+</div>
+
+<div class="question">
+<h3>8. Can you explain Airbnb's Superhost program?</h3>
+<div class="answer">
+The Superhost program recognizes top-rated hosts who consistently provide exceptional hospitality. Superhosts receive a badge that signals trustworthiness and reliability, helping them attract more bookings.
+</div>
+</div>
+
+<div class="question">
+<h3>9. How does Airbnb ensure quality control for its listings?</h3>
+<div class="answer">
+Airbnb relies on user reviews, host verification, and regular checks of properties. Additionally, they have the option of Professional Hosts who follow stringent standards to maintain quality across multiple listings.
+</div>
+</div>
+
+<div class="question">
+<h3>10. What are some challenges Airbnb faces in the global market?</h3>
+<div class="answer">
+Airbnb faces challenges such as local regulations and legal issues in various countries, competition from traditional hotels and other vacation rental platforms, and ensuring trust and safety for both hosts and guests.
+</div>
+</div>
+
+<div class="question">
+<h3>11. How would you handle a situation where a guest left a negative review about a host?</h3>
+<div class="answer">
+I would first gather information from both the guest and the host to understand the situation. Then, I would work with both parties to resolve the issue, possibly offering compensation or assistance while ensuring fair treatment for all.
+</div>
+</div>
+
+<div class="question">
+<h3>12. How do Airbnb's price and booking policies work?</h3>
+<div class="answer">
+Hosts set their own pricing for their listings, with Airbnb providing tools to help them optimize pricing based on factors like demand, seasonality, and competitor pricing. Airbnb takes a service fee from each booking.
+</div>
+</div>
+
+<div class="question">
+<h3>13. How would you design a feature to improve Airbnb's trust system?</h3>
+<div class="answer">
+I would design a feature where guests and hosts can verify their profiles with more authentication methods, such as a government ID or video verification, and incorporate machine learning to detect potential fraud.
+</div>
+</div>
+
+<div class="question">
+<h3>14. What is Airbnb's cancellation policy, and why is it important?</h3>
+<div class="answer">
+Airbnb has multiple cancellation policies ranging from flexible to strict, which determine how much guests are refunded if they cancel their booking. It provides clarity for both guests and hosts and helps manage expectations.
+</div>
+</div>
+
+<div class="question">
+<h3>15. How does Airbnb ensure its properties are accessible for all types of guests?</h3>
+<div class="answer">
+Airbnb provides accessibility filters for properties, such as wheelchair access, step-free entry, and accessible bathrooms. Hosts are encouraged to provide accurate details about their properties’ accessibility features.
+</div>
+</div>
+
+<div class="question">
+<h3>16. What are some strategies Airbnb could use to increase bookings in off-peak seasons?</h3>
+<div class="answer">
+Airbnb could offer promotions, discounts, or package deals during off-peak seasons. It could also feature experiences or unique listings that cater to travelers looking for less crowded destinations or alternative accommodations.
+</div>
+</div>
+
+<div class="question">
+<h3>17. How does Airbnb support its community of hosts?</h3>
+<div class="answer">
+Airbnb supports hosts by offering educational resources, a community forum, a dedicated support team, and a platform for promoting their listings. They also offer insurance and guarantees to protect hosts from potential issues.
+</div>
+</div>
+
+<div class="question">
+<h3>18. What role does machine learning play in Airbnb’s platform?</h3>
+<div class="answer">
+Machine learning is used to personalize search results, predict pricing, optimize booking recommendations, and detect fraudulent activity. It enhances user experience by offering smarter, more relevant suggestions.
+</div>
+</div>
+
+<div class="question">
+<h3>19. How would you handle a situation where there is a booking conflict between two guests?</h3>
+<div class="answer">
+I would assess both parties’ booking details and try to find a fair resolution, such as offering an alternative listing, compensating for the inconvenience, or arranging for a later stay. Communication and flexibility are key.
+</div>
+</div>
+
+<div class="question">
+<h3>20. What are Airbnb Experiences, and how do they differ from typical accommodation offerings?</h3>
+<div class="answer">
+Airbnb Experiences are unique activities hosted by locals, such as guided tours, cooking classes, or adventure sports. They provide travelers with a more immersive and authentic travel experience compared to traditional accommodations.
+</div>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

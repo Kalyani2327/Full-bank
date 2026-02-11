@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coresonant Interview Questions</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#000;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#ffffff;
+  padding:12px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:60px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+  color:#000000;
+  position:relative;
+}
+
+.nav-title::after{
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  background:#ff0000;
+  margin:6px auto 0;
+  border-radius:2px;
+}
+
+/* SECTION CARD */
+.section{
+  max-width:900px;
+  margin:30px auto;
+  padding:30px;
+  background:#ffffff;
+  border:2px solid #000000;
+  border-radius:14px;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{
+  margin-bottom:10px;
+}
+
+p{
+  margin:10px 0;
+  line-height:1.6;
+}
+
+pre{
+  background:#f4f4f4;
+  padding:15px;
+  border-radius:8px;
+  overflow:auto;
+  font-size:14px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.back-btn:hover{
+  background:#27ae60;
+}
+
+/* WATERMARK */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("images/company-logo.png") no-repeat center;
+  background-size:50%;
+  opacity:0.07;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png">
+  <h1 class="page-title">Coresonant Interview Questions</h1>
+</nav>
+
+<!-- Question 1 -->
+<div class="section">
+<h2>1. Self Introduction</h2>
+<p>Introduce yourself, explaining your experience, skills, and interests. Focus on your technical expertise, projects you've worked on, and any personal strengths that make you a good fit for the role.</p>
+</div>
+
+<!-- Question 2 -->
+<div class="section">
+<h2>2. React Form with Validation</h2>
+<p>Create a page in React with fields like name, email, password, and gender. Validate inputs and show "Registered Successfully" after submission.</p>
+
+<pre>
+import React, { useState } from 'react';
+
+const FormComponent = () => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [gender, setGender] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name || !email || !password || !gender) {
+      setError('All fields are required');
+    } else {
+      setError('');
+      alert('Registered Successfully');
+    }
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input type='text' placeholder='Name' onChange={(e)=>setName(e.target.value)} /&gt;
+      &lt;input type='email' placeholder='Email' onChange={(e)=>setEmail(e.target.value)} /&gt;
+      &lt;input type='password' placeholder='Password' onChange={(e)=>setPassword(e.target.value)} /&gt;
+      &lt;select onChange={(e)=>setGender(e.target.value)}&gt;
+        &lt;option value=''&gt;Select Gender&lt;/option&gt;
+        &lt;option value='male'&gt;Male&lt;/option&gt;
+        &lt;option value='female'&gt;Female&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;button type='submit'&gt;Submit&lt;/button&gt;
+      {error && &lt;p&gt;{error}&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+};
+
+export default FormComponent;
+</pre>
+</div>
+
+<!-- Question 3 -->
+<div class="section">
+<h2>3. What is Prop Drilling?</h2>
+<p>Prop drilling is the process of passing data from parent to child components through props in React. It becomes difficult when components are deeply nested.</p>
+</div>
+
+<!-- Question 4 -->
+<div class="section">
+<h2>4. What is useContext Hook?</h2>
+<p>The <strong>useContext</strong> hook allows functional components to access values from React Context without passing props manually.</p>
+
+<pre>
+const value = useContext(MyContext);
+</pre>
+</div>
+
+<!-- Question 5 -->
+<div class="section">
+<h2>5. Dropdown in React</h2>
+<p>The dropdown is created using the select element and option elements.</p>
+
+<pre>
+&lt;select value={selectedValue} onChange={handleChange}&gt;
+  &lt;option value="1"&gt;Option 1&lt;/option&gt;
+  &lt;option value="2"&gt;Option 2&lt;/option&gt;
+&lt;/select&gt;
+</pre>
+</div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Interview Questions</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", Arial, sans-serif;}
+
+body{background:#ffffff;color:#000;}
+
+.navbar{
+  background:#ffffff;
+  padding:18px 40px;
+  border-bottom:2px solid #ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.navbar img{
+  position:absolute;
+  left:20px;
+  height:55px;
+}
+
+.nav-title{
+  font-size:24px;
+  font-weight:700;
+}
+
+.header{
+  max-width:900px;
+  margin:30px auto;
+  text-align:center;
+  padding:0 20px;
+}
+
+.section{
+  max-width:900px;
+  margin:25px auto;
+  padding:25px;
+  border:2px solid #000;
+  border-radius:14px;
+  background:#fff;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#ff0000;
+  border-radius:14px 14px 0 0;
+}
+
+h2{margin-bottom:10px;}
+
+.answer-title{
+  font-weight:700;
+  margin-top:10px;
+}
+
+p{
+  line-height:1.7;
+  margin-top:6px;
+  white-space:pre-line;
+}
+
+.back-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#2ecc71;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <img src="images/company-logo1.png" alt="Logo">
+  <div class="nav-title">CSS Interview Questions</div>
+</nav>
+
+<div class="header">
+<h1>CSS</h1>
+<p>
+Controls the styling and layout of HTML elements with rules for colors, spacing, fonts, and more.
+It enhances visual presentation and supports responsive designs across devices.
+</p>
+</div>
+<div class="section"><h2>1. Create a responsive webpage.</h2><div class="answer-title">Reference answer</div><p>Design a webpage that adjusts its layout using CSS Grid or Flexbox for different screen sizes.</p></div>
+
+<div class="section"><h2>2. Build a CSS-only navigation menu.</h2><div class="answer-title">Reference answer</div><p>Create a vertical or horizontal navigation bar with hover effects using only CSS.</p></div>
+
+<div class="section"><h2>3. Design a card component.</h2><div class="answer-title">Reference answer</div><p>Create a card layout using CSS, including an image, text, and buttons, with hover effects for interactivity.</p></div>
+
+<div class="section"><h2>4. How do you optimize CSS for performance?</h2><div class="answer-title">Reference answer</div><p>To optimize CSS, minimize file size, avoid redundant selectors, and use tools like CSS minifiers and critical CSS to load styles faster.</p></div>
+
+<div class="section"><h2>5. What is the difference between inline-block and block?</h2><div class="answer-title">Reference answer</div><p>inline-block allows elements to sit next to each other while maintaining block-level styling, whereas block elements take up the full width and start on a new line.</p></div>
+
+<div class="section"><h2>6. What are CSS preprocessors, and how do they work?</h2><div class="answer-title">Reference answer</div><p>CSS preprocessors like Sass or LESS extend CSS by adding variables, mixins, and functions, which are then compiled into standard CSS.</p></div>
+
+<div class="section"><h2>7. Create a simple webpage layout.</h2><div class="answer-title">Reference answer</div><p>Design a basic layout with a header, content section, and footer using CSS for styling.</p></div>
+
+<div class="section"><h2>8. Build a form with styled input fields.</h2><div class="answer-title">Reference answer</div><p>Create a form with input fields, labels, and buttons, applying CSS for spacing, borders, and hover effects.</p></div>
+
+<div class="section"><h2>9. Design a responsive grid layout.</h2><div class="answer-title">Reference answer</div><p>Use CSS Grid or Flexbox to create a responsive grid layout that adapts to different screen sizes.</p></div>
+
+<div class="section"><h2>10. What is CSS?</h2><div class="answer-title">Reference answer</div><p>CSS (Cascading Style Sheets) is used to style and layout HTML elements. It controls colors, spacing, fonts, layouts, and responsiveness. It separates content from design. Three types: inline, internal, and external.</p></div>
+
+<div class="section"><h2>11. What are the different ways to apply CSS?</h2><div class="answer-title">Reference answer</div><p>Inline: Inside an element via style="" attribute. Internal: Inside &lt;style&gt; tag within &lt;head&gt;. External: Linked .css file using &lt;link&gt;. External CSS is preferred for scalability.</p></div>
+
+<div class="section"><h2>12. What is the Box Model in CSS?</h2><div class="answer-title">Reference answer</div><p>Box model includes content, padding, border, and margin. Each element is a box, and spacing is controlled via these layers. Width/height apply to content by default. You can adjust using box-sizing.</p></div>
+
+<div class="section"><h2>13. What is the difference between id and class selectors?</h2><div class="answer-title">Reference answer</div><p>id is unique and uses #idName. class is reusable and uses .className. id has higher specificity. Use id for unique elements, class for styling groups.</p></div>
+
+<div class="section"><h2>14. What are combinator selectors in CSS?</h2><div class="answer-title">Reference answer</div><p>Combinators define relationships between selectors. Examples: A B (descendant), A > B (child), A + B (adjacent sibling), A ~ B (general sibling). Used for targeting nested elements.</p></div>
+
+<div class="section"><h2>15. What is specificity in CSS?</h2><div class="answer-title">Reference answer</div><p>Specificity decides which rule applies when there's conflict. Inline > ID > Class > Element. Calculated based on selectors used. Higher specificity overrides lower ones.</p></div>
+
+<div class="section"><h2>16. What is the difference between relative, absolute, fixed, and sticky positioning?</h2><div class="answer-title">Reference answer</div><p>relative: Offset from original position. absolute: Positioned relative to nearest positioned ancestor. fixed: Sticks to viewport. sticky: Switches between relative and fixed on scroll.</p></div>
+
+<div class="section"><h2>17. How do you center a div using CSS?</h2><div class="answer-title">Reference answer</div><p>Horizontally: margin: 0 auto; with a fixed width. Vertically: Use flexbox, grid, or position with transform. Example with flex: display: flex; justify-content: center; align-items: center;</p></div>
+
+<div class="section"><h2>18. What is the difference between em, rem, and %?</h2><div class="answer-title">Reference answer</div><p>em: Relative to parent. rem: Relative to root (html) font-size. %: Relative to parent element’s value. Use rem for consistency.</p></div>
+
+<div class="section"><h2>19. What are pseudo-classes and pseudo-elements?</h2><div class="answer-title">Reference answer</div><p>Pseudo-classes: :hover, :focus, :nth-child() apply styles dynamically. Pseudo-elements: ::before, ::after create virtual elements. They add styling without extra HTML.</p></div>
+
+<div class="section"><h2>20. How do you make a responsive design in CSS?</h2><div class="answer-title">Reference answer</div><p>Use media queries like @media (max-width: 768px). Use relative units like %, em, rem, vh/vw. Avoid fixed widths. Combine with flexbox/grid for better control.</p></div>
+
+<div class="section"><h2>21. What is Flexbox in CSS?</h2><div class="answer-title">Reference answer</div><p>Flexbox provides one-dimensional layout (row or column). It uses display: flex on the parent. Useful properties: justify-content, align-items, flex-wrap.</p></div>
+
+<div class="section"><h2>22. What is CSS Grid?</h2><div class="answer-title">Reference answer</div><p>CSS Grid is a two-dimensional layout system. Use display: grid and define rows/columns. Useful for complex layouts.</p></div>
+
+<div class="section"><h2>23. What is the difference between visibility:hidden and display:none?</h2><div class="answer-title">Reference answer</div><p>visibility:hidden hides element but keeps space. display:none removes element from layout completely.</p></div>
+
+<div class="section"><h2>24. What is the difference between absolute and fixed?</h2><div class="answer-title">Reference answer</div><p>absolute positions relative to parent; fixed positions relative to viewport.</p></div>
+
+<div class="section"><h2>25. What are media queries?</h2><div class="answer-title">Reference answer</div><p>Media queries apply styles based on screen size and resolution. Essential for responsive design.</p></div>
+
+<div class="section"><h2>26. How does z-index work?</h2><div class="answer-title">Reference answer</div><p>Controls stacking order. Higher z-index appears on top. Works on positioned elements.</p></div>
+
+<div class="section"><h2>27. What are transitions?</h2><div class="answer-title">Reference answer</div><p>Transitions animate changes in CSS properties smoothly over time.</p></div>
+
+<div class="section"><h2>28. What are keyframe animations?</h2><div class="answer-title">Reference answer</div><p>@keyframes defines animation steps and animation property applies them.</p></div>
+
+<div class="section"><h2>29. Difference between min-width, max-width, width?</h2><div class="answer-title">Reference answer</div><p>width sets fixed size, min-width prevents shrinking, max-width prevents expanding.</p></div>
+
+<div class="section"><h2>30. What are vendor prefixes?</h2><div class="answer-title">Reference answer</div><p>Browser-specific prefixes like -webkit-, -moz-, -ms- used for experimental features.</p></div>
+
+<div class="section"><h2>31. What is inherit, initial, unset?</h2><div class="answer-title">Reference answer</div><p>inherit takes parent value. initial resets default. unset behaves as inherit or initial.</p></div>
+
+<div class="section"><h2>32. What is calc()?</h2><div class="answer-title">Reference answer</div><p>calc() performs dynamic calculations in CSS like width: calc(100% - 50px).</p></div>
+
+<div class="section"><h2>33. How do you hide an element?</h2><div class="answer-title">Reference answer</div><p>display:none, visibility:hidden, opacity:0 or positioning techniques.</p></div>
+
+<div class="section"><h2>34. What is overflow?</h2><div class="answer-title">Reference answer</div><p>Controls content overflow: hidden, scroll, auto, visible.</p></div>
+
+<div class="section"><h2>35. Difference between inline, block, inline-block?</h2><div class="answer-title">Reference answer</div><p>inline flows in text. block full width. inline-block inline layout with block behavior.</p></div>
+
+<div class="section"><h2>36. Default position value?</h2><div class="answer-title">Reference answer</div><p>static is default; element follows normal flow.</p></div>
+
+<div class="section"><h2>37. Difference between nth-child() and nth-of-type()?</h2><div class="answer-title">Reference answer</div><p>nth-child targets nth child; nth-of-type targets nth of same element type.</p></div>
+
+<div class="section"><h2>38. How to create CSS variable?</h2><div class="answer-title">Reference answer</div><p>Define in :root using --varName and use var(--varName).</p></div>
+
+<div class="section"><h2>39. Difference between absolute units and relative units?</h2><div class="answer-title">Reference answer</div><p>Absolute units fixed (px). Relative units depend on context (%, rem, vw).</p></div>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+</body>
+</html>
